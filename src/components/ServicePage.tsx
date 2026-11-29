@@ -38,7 +38,7 @@ const ServicePage = ({ service }: { service: ServiceKey }) => {
       <header className="sticky top-0 z-50 backdrop-blur-xl" style={{ background: "rgba(5,6,10,0.85)", borderBottom: "1px solid var(--border-subtle)" }}>
         <div className="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
           <Link to={route("home")} className="flex items-center gap-2.5">
-            <img src="/images/GS-removebg-preview.png" alt="Gaël Sassan" className="h-7 w-7 object-contain logo-themed" />
+            <img src="/images/logo-gs.png" alt="Gaël Sassan" width={28} height={28} className="h-7 w-7 rounded-md object-cover" />
             <span className="font-mono text-[11px] tracking-[0.15em]" style={{ color: "var(--fg-muted)" }}>
               gsdot<span style={{ color: "var(--accent)" }}>.</span>dev
             </span>

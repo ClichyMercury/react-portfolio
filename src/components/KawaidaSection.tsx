@@ -9,7 +9,7 @@ const KawaidaSection = () => {
   const { pick } = useLocale();
 
   return (
-    <section id="kawaida" className="px-6 py-16 relative">
+    <section id="kawaida" className="px-6 py-2.5 relative">
       <motion.a
         href={SITE}
         target="_blank"
@@ -27,7 +27,7 @@ const KawaidaSection = () => {
         </span>
         <div className="flex-1">
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] mb-2" style={{ color: SIGNAL }}>
-            {pick({ fr: "// réalisation", en: "// built by me" })}
+            {pick({ fr: "// mon produit", en: "// my product" })}
           </p>
           <p className="text-2xl sm:text-3xl font-semibold tracking-tight leading-tight">
             Kawaida<span style={{ color: SIGNAL }}>.</span>{" "}

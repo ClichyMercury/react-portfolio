@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useNavigate, useLocation } from "react-router-dom";
 import { TerminalSquare, X } from "lucide-react";
 import MatrixRain from "./MatrixRain";
 import { beep } from "./sound";
 import { PROJECT_COUNT } from "../ProjectsGrid";
 import { BACKEND_NODES, FRAMEWORKS, INSPECT_EVENT } from "../ServerRoom";
 import { useLocale, type Localized } from "@/i18n";
+import { routeKeyFromPath, type RouteKey } from "@/i18n/routes";
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 
@@ -55,7 +57,7 @@ const COMMANDS: Localized<Record<string, string[]>> = {
     ],
     email: ["gaelelscientifico@gmail.com — réponse en moins de 24 h"],
     coffee: ["☕ préparation... terminé. retour à la livraison."],
-    "sudo hire-me": ["[sudo] mot de passe pour visiteur : ********", "accès accordé. → défilement vers le contact"],
+    "sudo hire-me": ["[sudo] mot de passe pour visiteur : ********", "accès accordé. → redirection vers le contact"],
   },
   en: {
     help: [
@@ -95,7 +97,7 @@ const COMMANDS: Localized<Record<string, string[]>> = {
     ],
     email: ["gaelelscientifico@gmail.com — response time < 24h"],
     coffee: ["☕ brewing... done. back to shipping."],
-    "sudo hire-me": ["[sudo] password for visitor: ********", "access granted. → scrolling to contact"],
+    "sudo hire-me": ["[sudo] password for visitor: ********", "access granted. → redirecting to contact"],
   },
 };
 
@@ -122,6 +124,8 @@ const Terminal = () => {
   const [open, setOpen] = useState(false);
   const [matrix, setMatrix] = useState(false);
   const { pick, route } = useLocale();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
   const commands = pick(COMMANDS);
   const [lines, setLines] = useState<Line[]>([{ type: "intro", text: "" }]);
   const [input, setInput] = useState("");
@@ -169,8 +173,12 @@ const Terminal = () => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight });
   }, [lines]);
 
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const goTo = (key: RouteKey, id?: string) => {
+    if (routeKeyFromPath(pathname) === key) {
+      if (id) document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    navigate(route(key) + (id ? `#${id}` : ""));
   };
 
   const run = (raw: string) => {
@@ -246,7 +254,9 @@ const Terminal = () => {
       setTimeout(() => {
         beep("success");
         setOpen(false);
-        window.dispatchEvent(new CustomEvent(INSPECT_EVENT, { detail: node.id }));
+        const onCases = routeKeyFromPath(pathname) === "cases";
+        if (!onCases) navigate(route("cases"));
+        setTimeout(() => window.dispatchEvent(new CustomEvent(INSPECT_EVENT, { detail: node.id })), onCases ? 0 : 600);
       }, 1400);
       return;
     }
@@ -257,21 +267,21 @@ const Terminal = () => {
         { type: "out", text: pick({ fr: `→ ouverture de ${cvPath}`, en: `→ opening ${cvPath}` }) }
       );
       setLines((l) => [...l, ...next]);
-      setTimeout(() => window.location.assign(cvPath), 700);
+      setTimeout(() => navigate(cvPath), 700);
       return;
     }
     if (cmd === "projects") {
       next.push({ type: "out", text: pick({ fr: "→ saut vers les projets", en: "→ warping to projects" }) });
       setOpen(false);
-      scrollToSection("projects");
+      goTo("projects");
     } else if (cmd === "experience") {
       next.push({ type: "out", text: pick({ fr: "→ saut vers l'expérience", en: "→ warping to experience" }) });
       setOpen(false);
-      scrollToSection("experience");
+      goTo("about", "experience");
     } else if (cmd === "contact" || cmd === "sudo hire-me") {
       (commands[cmd] || [pick({ fr: "→ saut vers le contact", en: "→ warping to contact" })]).forEach((t) => next.push({ type: "out", text: t }));
       setOpen(false);
-      scrollToSection("contact");
+      goTo("contact");
     } else if (commands[cmd]) {
       commands[cmd].forEach((t) => next.push({ type: "out", text: t }));
     } else {

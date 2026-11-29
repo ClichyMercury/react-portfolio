@@ -265,10 +265,10 @@ const TeamProjects = ({ projects = defaultTeamProjects }: TeamProjectsProps) => 
       id="team-projects"
       className="min-h-screen py-32 lg:py-44 px-6 relative"
     >
-      <SectionRail index="04" label={pick({ fr: "salle_de_contrôle", en: "control_room" })} motif="sweep" />
+      <SectionRail index="01.2" label={pick({ fr: "salle_de_contrôle", en: "control_room" })} motif="sweep" />
       <div className="relative z-10 max-w-7xl mx-auto">
         <SectionHeader
-          index="04"
+          index="01.2"
           label={pick({ fr: "salle_de_contrôle", en: "control_room" })}
           title={pick({ fr: "Projets", en: "Team" })}
           titleHighlight={pick({ fr: "d'équipe", en: "Projects" })}

@@ -99,13 +99,13 @@ const techIcons: Record<string, string> = {
   "tailwindcss": `${D}/tailwindcss/tailwindcss-original.svg`,
   "tailwind css": `${D}/tailwindcss/tailwindcss-original.svg`,
   "trello": `${D}/trello/trello-original.svg`,
-  "framer motion": `${D}/framermotion/framermotion-original.svg`,
+  "framer motion": "/images/icons/framer-motion.svg",
   "oauth2": lock,
   "jwt auth": lock,
 
   // Cloud & Hosting
-  "aws": `${D}/amazonwebservices/amazonwebservices-original-wordmark.svg`,
-  "aws iot core": `${D}/amazonwebservices/amazonwebservices-original-wordmark.svg`,
+  "aws": "/images/icons/aws.svg",
+  "aws iot core": "/images/icons/aws.svg",
   "google maps": `${D}/google/google-original.svg`,
   "google maps api": `${D}/google/google-original.svg`,
   "google play": `${D}/google/google-original.svg`,
@@ -116,7 +116,7 @@ const techIcons: Record<string, string> = {
 
   // Misc devicon
   "graphql": `${D}/graphql/graphql-plain.svg`,
-  "openstreetmap": `${D}/openstreetmap/openstreetmap-original.svg`,
+  "openstreetmap": "/images/icons/openstreetmap.svg",
 
   // Payments & Finance
   "mobile payments": pay,

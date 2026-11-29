@@ -73,10 +73,10 @@ const ExperienceSection = ({
       id="experience"
       className="min-h-screen py-32 lg:py-44 px-6 relative"
     >
-      <SectionRail index="07" label={pick({ fr: "historique_commits", en: "commit_history" })} motif="leds" />
+      <SectionRail index="03.3" label={pick({ fr: "historique_commits", en: "commit_history" })} motif="leds" />
       <div className="relative z-10 max-w-5xl mx-auto">
         <SectionHeader
-          index="07"
+          index="03.3"
           label={pick({ fr: "historique_commits", en: "commit_history" })}
           title={pick({ fr: "Parcours", en: "Career" })}
           titleHighlight="Git Log"

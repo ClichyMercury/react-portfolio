@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import DecodeText from "./fx/DecodeText";
 import Magnetic from "./fx/Magnetic";
@@ -10,17 +11,13 @@ const ROLES: Localized<string[]> = {
   en: ["PRODUCT BUILDER", "SVELTEKIT DEVELOPER", "FLUTTER ENGINEER", "API ENGINEER"],
 };
 
-interface HeroSectionProps {
-  onCtaClick?: () => void;
-}
-
-const HeroSection = ({ onCtaClick = () => {} }: HeroSectionProps) => {
+const HeroSection = () => {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
   const y = useTransform(scrollYProgress, [0, 0.6], [0, 100]);
 
-  const { pick } = useLocale();
+  const { pick, route } = useLocale();
   const roles = pick(ROLES);
   const [roleIndex, setRoleIndex] = useState(0);
   const [clock, setClock] = useState("");
@@ -34,7 +31,7 @@ const HeroSection = ({ onCtaClick = () => {} }: HeroSectionProps) => {
   }, []);
 
   return (
-    <section ref={ref} className="relative h-[150vh]">
+    <section ref={ref} className="relative h-[120vh]">
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col">
         <video
           autoPlay
@@ -114,24 +111,24 @@ const HeroSection = ({ onCtaClick = () => {} }: HeroSectionProps) => {
             transition={{ delay: 2, duration: 0.6 }}
           >
             <Magnetic>
-              <button
-                onClick={onCtaClick}
-                className="px-8 py-3.5 font-mono text-xs uppercase tracking-[0.2em] rounded transition-shadow duration-500 hover:shadow-[0_0_30px_rgba(0,229,255,0.35)]"
+              <Link
+                to={route("projects")}
+                className="inline-block px-8 py-3.5 font-mono text-xs uppercase tracking-[0.2em] rounded transition-shadow duration-500 hover:shadow-[0_0_30px_rgba(0,229,255,0.35)]"
                 style={{ background: "var(--accent)", color: "var(--bg)" }}
                 data-cursor={pick({ fr: "voir", en: "go" })}
               >
                 {pick({ fr: "voir_projets( )", en: "explore_work( )" })}
-              </button>
+              </Link>
             </Magnetic>
             <Magnetic>
-              <button
-                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-                className="px-8 py-3.5 font-mono text-xs uppercase tracking-[0.2em] rounded transition-colors hover:text-[var(--accent)] hud-corners"
+              <Link
+                to={route("contact")}
+                className="inline-block px-8 py-3.5 font-mono text-xs uppercase tracking-[0.2em] rounded transition-colors hover:text-[var(--accent)] hud-corners"
                 style={{ border: "1px solid var(--border-medium)", color: "var(--fg-muted)" }}
                 data-cursor={pick({ fr: "voir", en: "go" })}
               >
                 {pick({ fr: "contacter( )", en: "init_contact( )" })}
-              </button>
+              </Link>
             </Magnetic>
           </motion.div>
         </motion.div>

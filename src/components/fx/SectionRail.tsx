@@ -134,7 +134,7 @@ const SectionRail = ({ index, label, motif = "none", bars = [90, 55, 72, 38, 64,
               <span className="absolute top-1/2 left-0 right-0 h-[1px] -translate-y-1/2" style={{ background: "var(--fg-faint)" }} />
             </span>
             <span className="font-mono text-[8px] tracking-[0.1em]" style={{ color: "var(--fg-faint)", opacity: 0.6 }}>
-              0x{index}A
+              0x{index.replace(".", "")}A
             </span>
           </div>
         )}

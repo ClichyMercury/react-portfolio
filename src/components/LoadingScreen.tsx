@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import { PROJECT_COUNT } from "./ProjectsGrid";
 import { useLocale, type Localized } from "@/i18n";
 
-const BOOT_MS = 1600;
-const EXIT_MS = 2200;
+const BOOT_MS = 900;
+const EXIT_MS = 1300;
 
 const LINES: Localized<[string, string][]> = {
   fr: [

@@ -1,6 +1,12 @@
-import { useRef, ReactNode } from "react";
+import { createContext, useContext, useRef, ReactNode } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import DecodeText from "./fx/DecodeText";
+
+const PageTitleContext = createContext(false);
+
+export const PageTitle = ({ children }: { children: ReactNode }) => (
+  <PageTitleContext.Provider value={true}>{children}</PageTitleContext.Provider>
+);
 
 interface SectionHeaderProps {
   label: string;
@@ -13,6 +19,7 @@ interface SectionHeaderProps {
 
 const SectionHeader = ({ label, title, titleHighlight, description, index = "00", aside }: SectionHeaderProps) => {
   const ref = useRef<HTMLDivElement>(null);
+  const Heading = useContext(PageTitleContext) ? "h1" : "h2";
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const y = useTransform(scrollYProgress, [0, 1], [40, 0]);
   const opacity = useTransform(scrollYProgress, [0, 0.6], [0, 1]);
@@ -27,12 +34,12 @@ const SectionHeader = ({ label, title, titleHighlight, description, index = "00"
         <span className="font-mono text-[10px]" style={{ color: "var(--fg-faint)" }}>+</span>
       </div>
       <div className="flex items-end justify-between gap-8">
-        <h2 className="text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[0.95] tracking-tight uppercase">
+        <Heading className="text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[0.95] tracking-tight uppercase">
           <DecodeText key={title} text={title} className="block" />
           <span className="block" style={{ color: "transparent", WebkitTextStroke: "1px var(--accent)" }}>
             <DecodeText key={titleHighlight} text={titleHighlight} delay={250} />
           </span>
-        </h2>
+        </Heading>
         {aside && <div className="hidden lg:block flex-shrink-0">{aside}</div>}
       </div>
       {description && (

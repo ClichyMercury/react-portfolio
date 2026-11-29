@@ -327,10 +327,10 @@ const ProjectsGrid = ({ projects: sourceProjects = defaultProjects }: ProjectsGr
       id="projects"
       className="min-h-screen py-32 lg:py-44 px-6 relative"
     >
-      <SectionRail index="03" label="deployments" motif="crosshair" />
+      <SectionRail index="01.1" label="deployments" motif="crosshair" />
       <div className="relative z-10 max-w-7xl mx-auto">
         <SectionHeader
-          index="03"
+          index="01.1"
           label="deployments"
           title={pick({ fr: "Projets", en: "Featured" })}
           titleHighlight={pick({ fr: "phares", en: "Projects" })}

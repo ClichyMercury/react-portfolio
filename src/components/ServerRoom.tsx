@@ -141,10 +141,10 @@ const ServerRoom = ({ nodes: sourceNodes = defaultNodes }: { nodes?: BackendNode
 
   return (
     <section id="server-room" className="min-h-screen py-32 lg:py-44 px-6 relative">
-      <SectionRail index="05" label="server_room" motif="leds" />
+      <SectionRail index="02.1" label="server_room" motif="leds" />
       <div className="relative z-10 max-w-7xl mx-auto">
         <SectionHeader
-          index="05"
+          index="02.1"
           label="server_room"
           title={pick({ fr: "Salle", en: "Server" })}
           titleHighlight={pick({ fr: "des serveurs", en: "Room" })}

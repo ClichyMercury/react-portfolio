@@ -1,9 +1,13 @@
 import type { Locale } from "./index";
 
-export type RouteKey = "home" | "cv" | "web" | "mobile" | "freelance";
+export type RouteKey = "home" | "projects" | "cases" | "about" | "contact" | "cv" | "web" | "mobile" | "freelance";
 
 export const ROUTES: Record<RouteKey, Record<Locale, string>> = {
   home: { fr: "/", en: "/en" },
+  projects: { fr: "/projets", en: "/en/projects" },
+  cases: { fr: "/etudes-de-cas", en: "/en/case-studies" },
+  about: { fr: "/a-propos", en: "/en/about" },
+  contact: { fr: "/contact", en: "/en/contact" },
   cv: { fr: "/cv", en: "/en/cv" },
   web: { fr: "/creation-site-web-abidjan", en: "/en/web-development-abidjan" },
   mobile: { fr: "/application-mobile-cote-d-ivoire", en: "/en/mobile-app-development-ivory-coast" },
@@ -11,6 +15,10 @@ export const ROUTES: Record<RouteKey, Record<Locale, string>> = {
 };
 
 export const SERVICE_KEYS: RouteKey[] = ["web", "mobile", "freelance"];
+
+export type PageKey = "home" | "projects" | "cases" | "about" | "contact";
+
+export const PAGE_KEYS: PageKey[] = ["home", "projects", "cases", "about", "contact"];
 
 export const normalizePath = (pathname: string) => pathname.replace(/\/+$/, "") || "/";
 

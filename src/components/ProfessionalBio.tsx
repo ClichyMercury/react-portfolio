@@ -68,10 +68,10 @@ const ProfessionalBio = () => {
 
   return (
     <section id="bio" className="min-h-screen py-32 lg:py-44 px-6 relative">
-      <SectionRail index="01" label={pick({ fr: "identite", en: "identity" })} motif="leds" />
+      <SectionRail index="03.1" label={pick({ fr: "identite", en: "identity" })} motif="leds" />
       <div className="relative z-10 max-w-6xl mx-auto w-full">
         <SectionHeader
-          index="01"
+          index="03.1"
           label={pick({ fr: "identite", en: "identity" })}
           title={pick({ fr: "Qui", en: "Who" })}
           titleHighlight={pick({ fr: "suis-je ?", en: "Am I?" })}
@@ -113,7 +113,7 @@ const ProfessionalBio = () => {
           >
             <div className="flex items-center justify-between mb-6">
               <span className="font-mono text-[10px] uppercase tracking-[0.25em]" style={{ color: "var(--accent)" }}>{pick({ fr: "// carte_id", en: "// id_card" })}</span>
-              <img src="/images/GS-removebg-preview.png" alt="GS" className="h-8 w-8 object-contain logo-themed opacity-70" />
+              <img src="/images/logo-gs.png" alt="GS" width={32} height={32} className="h-8 w-8 rounded-md object-cover opacity-80" />
             </div>
             <div className="space-y-0">
               {dataSheet.map((row, i) => (

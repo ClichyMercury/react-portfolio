@@ -22,10 +22,10 @@ const SkillsSection = ({ skills = defaultSkills }: { skills?: Skill[] }) => {
 
   return (
     <section id="skills" className="min-h-screen py-32 lg:py-44 px-6 relative">
-      <SectionRail index="02" label="arsenal" motif="bars" bars={[95, 88, 70, 62, 78, 55, 40]} />
+      <SectionRail index="03.2" label="arsenal" motif="bars" bars={[95, 88, 70, 62, 78, 55, 40]} />
       <div className="relative z-10 max-w-6xl mx-auto">
         <SectionHeader
-          index="02"
+          index="03.2"
           label="arsenal"
           title={pick({ fr: "Constellation", en: "Tech" })}
           titleHighlight={pick({ fr: "Tech", en: "Constellation" })}
@@ -144,7 +144,7 @@ const defaultSkills: Skill[] = [
   { name: "GetX", icon: `${S}/getx/${FW}`, category: "frameworks", url: "https://pub.dev/packages/get" },
   { name: "go_router", icon: `${D}/flutter/flutter-original.svg`, category: "frameworks", url: "https://pub.dev/packages/go_router" },
   { name: "Dio", icon: `${D}/dart/dart-original.svg`, category: "frameworks", url: "https://pub.dev/packages/dio" },
-  { name: "Framer Motion", icon: `${D}/framermotion/framermotion-original.svg`, category: "frameworks", url: "https://motion.dev" },
+  { name: "Framer Motion", icon: "/images/icons/framer-motion.svg", category: "frameworks", url: "https://motion.dev" },
   { name: "Vue 3", icon: `${D}/vuejs/vuejs-original.svg`, category: "frameworks", url: "https://vuejs.org" },
   { name: "Pinia", icon: `${S}/pinia/${FW}`, category: "frameworks", url: "https://pinia.vuejs.org" },
   { name: "Express", icon: `${D}/express/express-original.svg`, category: "frameworks", url: "https://expressjs.com" },
@@ -211,7 +211,7 @@ const defaultSkills: Skill[] = [
   { name: "Taskforce", icon: `${S}/grafana/${TL}`, category: "tools", url: "https://taskforce.sh" },
   { name: "Linux", icon: `${D}/linux/linux-original.svg`, category: "tools", url: "https://www.kernel.org" },
   { name: "Docker", icon: `${D}/docker/docker-original.svg`, category: "tools", url: "https://www.docker.com" },
-  { name: "AWS", icon: `${D}/amazonwebservices/amazonwebservices-original-wordmark.svg`, category: "tools", url: "https://aws.amazon.com" },
+  { name: "AWS", icon: "/images/icons/aws.svg", category: "tools", url: "https://aws.amazon.com" },
   { name: "VSCode", icon: `${D}/vscode/vscode-original.svg`, category: "tools", url: "https://code.visualstudio.com" },
 ];
 

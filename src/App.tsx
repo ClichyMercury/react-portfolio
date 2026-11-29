@@ -1,30 +1,54 @@
 import { useState, useCallback, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import Home from "./components/home";
 import LoadingScreen from "./components/LoadingScreen";
 import CvPage from "./components/CvPage";
 import ServicePage from "./components/ServicePage";
+import SiteLayout from "./components/SiteLayout";
+import { PAGES } from "./components/pages";
 import { AnimatePresence } from "framer-motion";
 import { LocaleProvider } from "@/i18n";
-import { ROUTES, SERVICE_KEYS, localeFromPath, routeKeyFromPath } from "@/i18n/routes";
+import { ROUTES, SERVICE_KEYS, PAGE_KEYS, localeFromPath, routeKeyFromPath, type PageKey } from "@/i18n/routes";
 import { pageMeta } from "@/i18n/meta";
 import type { ServiceKey } from "@/content/services";
 
-function Portfolio() {
-  const [loading, setLoading] = useState(true);
+const BOOT_KEY = "gs-booted";
+
+const alreadyBooted = () => {
+  try {
+    return sessionStorage.getItem(BOOT_KEY) === "1";
+  } catch {
+    return true;
+  }
+};
+
+function Site({ page }: { page: PageKey }) {
+  const [loading, setLoading] = useState(() => !alreadyBooted());
+
+  useEffect(() => {
+    if (!loading) document.getElementById("loading-screen")?.remove();
+  }, [loading]);
 
   const handleLoadingComplete = useCallback(() => {
+    try {
+      sessionStorage.setItem(BOOT_KEY, "1");
+    } catch {
+      void 0;
+    }
     setLoading(false);
-    const htmlLoader = document.getElementById("loading-screen");
-    if (htmlLoader) htmlLoader.remove();
   }, []);
+
+  const Page = PAGES[page];
 
   return (
     <>
       <AnimatePresence mode="wait">
         {loading && <LoadingScreen onComplete={handleLoadingComplete} />}
       </AnimatePresence>
-      {!loading && <Home />}
+      {!loading && (
+        <SiteLayout>
+          <Page />
+        </SiteLayout>
+      )}
     </>
   );
 }
@@ -48,7 +72,12 @@ function App() {
             <Route key={`${k}-${l}`} path={ROUTES[k][l]} element={<ServicePage service={k as ServiceKey} />} />
           ))
         )}
-        <Route path="*" element={<Portfolio />} />
+        {PAGE_KEYS.flatMap((k) =>
+          (["fr", "en"] as const).map((l) => (
+            <Route key={`${k}-${l}`} path={ROUTES[k][l]} element={<Site page={k} />} />
+          ))
+        )}
+        <Route path="*" element={<Site page="home" />} />
       </Routes>
     </LocaleProvider>
   );

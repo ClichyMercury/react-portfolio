@@ -40,10 +40,10 @@ const MissionDebriefs = ({ debriefs = defaultDebriefs }: { debriefs?: Debrief[] 
 
   return (
     <section id="debriefs" className="min-h-screen py-32 lg:py-44 px-6 relative">
-      <SectionRail index="06" label={pick({ fr: "comptes_rendus", en: "debriefs" })} motif="crosshair" />
+      <SectionRail index="02.2" label={pick({ fr: "comptes_rendus", en: "debriefs" })} motif="crosshair" />
       <div className="relative z-10 max-w-7xl mx-auto">
         <SectionHeader
-          index="06"
+          index="02.2"
           label={pick({ fr: "comptes_rendus", en: "debriefs" })}
           title={pick({ fr: "Débriefs", en: "Mission" })}
           titleHighlight={pick({ fr: "de mission", en: "Debriefs" })}

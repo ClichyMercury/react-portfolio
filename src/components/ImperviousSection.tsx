@@ -9,7 +9,7 @@ const ImperviousSection = () => {
   const { pick } = useLocale();
 
   return (
-    <section id="impervious" className="px-6 py-16 relative">
+    <section id="impervious" className="px-6 py-2.5 relative">
       <motion.a
         href={SITE}
         target="_blank"

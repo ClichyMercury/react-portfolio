@@ -509,6 +509,60 @@ const defaultProjects: Project[] = [
     countries: ["CI", "BF", "BJ", "ML", "SN", "TG"],
   },
   {
+    id: "94",
+    title: "KARICREM Cosmétiques – Boutique en ligne",
+    description:
+      "Boutique en ligne de KARICREM Cosmétiques, marque de soins pour le visage et le corps à Abidjan. Catalogue par gammes et par besoins de peau, fiches produits, panier, commande et suivi de livraison, avec une livraison confiée au service LeLivreur et un espace d'administration des commandes.",
+    imageUrl: "/images/karicrem-preview.webp",
+    technologies: ["SvelteKit", "Svelte 5", "TypeScript", "Tailwind CSS v4", "Webhooks HMAC", "Playwright"],
+    category: "e-commerce",
+    featured: false,
+    isPortrait: false,
+    objectives:
+      "Permettre à une marque de cosmétiques de vendre en ligne sans compte client : trouver le bon soin par gamme ou par besoin, commander en quelques étapes, payer à la livraison ou par Mobile Money, puis suivre sa commande avec sa référence et son téléphone.",
+    results:
+      "Accueil, boutique avec recherche, filtres par gamme et par besoin et tri par prix, pages gammes avec tableau comparatif et FAQ, fiches produits, panier, tunnel de commande, suivi de livraison, conseils beauté et contact. Côté admin : commandes, statuts de livraison, annulations et retours. L'intégration LeLivreur passe par une interface commune avec un mode simulation et des webhooks signés en HMAC. Tests de bout en bout avec Playwright.",
+    demoUrl: "",
+    codeUrl: "",
+    countries: ["CI"],
+  },
+  {
+    id: "95",
+    title: "Hôtel Rialto – Menu Room Service",
+    description:
+      "Menu Room Service de l'Hôtel Rialto à San Pédro, ouvert en scannant un QR Code depuis une chambre, le bord de la piscine ou le restaurant. Le client consulte la carte, compose son panier, commande sans créer de compte, suit sa commande en temps réel et peut payer par Mobile Money.",
+    imageUrl: "/images/rialto-menu-preview.webp",
+    technologies: ["SvelteKit", "Svelte 5", "TypeScript", "Tailwind CSS v4", "Laravel Reverb", "Vitest", "Playwright", "Docker"],
+    category: "web",
+    featured: false,
+    isPortrait: true,
+    objectives:
+      "Permettre aux clients de l'hôtel de commander depuis leur téléphone, sans application ni compte : le QR Code identifie le lieu de livraison et la commande part directement en cuisine.",
+    results:
+      "Accueil personnalisé selon le lieu scanné, carte par catégories avec recherche, variantes et options, panier avec total estimé, commande, suivi en temps réel par WebSocket avec repli en polling, annulation et paiement Mobile Money (Wave, Orange, MTN, Moov, Djamo). Les appels liés au client partent du navigateur pour respecter les limites de l'API par adresse IP, et seul le menu est rendu côté serveur avec un cache de 60 secondes. Tests sur mobile et ordinateur avec Playwright.",
+    demoUrl: "",
+    codeUrl: "",
+    countries: ["CI"],
+  },
+  {
+    id: "96",
+    title: "Hôtel Rialto – Back-office du personnel",
+    description:
+      "Espace du personnel du Room Service de l'Hôtel Rialto : la cuisine reçoit et traite les commandes en temps réel, la réception suit les commandes et les paiements, et l'administration gère la carte, les emplacements et leurs QR Codes, les comptes et les rapports.",
+    imageUrl: "/images/rialto-staff-preview.webp",
+    technologies: ["SvelteKit", "Svelte 5", "TypeScript", "Tailwind CSS v4", "Laravel Reverb", "BFF", "Vitest", "Playwright"],
+    category: "web",
+    featured: false,
+    isPortrait: false,
+    objectives:
+      "Donner à chaque équipe de l'hôtel l'écran dont elle a besoin pour livrer vite : des commandes qui arrivent en direct avec alerte sonore, des statuts clairs du début à la fin, et des chiffres fiables pour la direction.",
+    results:
+      "Vue cuisine avec acceptation, refus et suivi des commandes, disponibilités des plats, suivi des commandes et des paiements à la réception, chambres, archives, rapports (synthèse, rapprochement, chambres, exceptions) et administration de la carte, des emplacements, des comptes, des notifications et des SMS. Rôles cuisine, réception et administrateur. L'API est appelée uniquement côté serveur (modèle BFF) et le jeton reste dans un cookie httpOnly.",
+    demoUrl: "",
+    codeUrl: "",
+    countries: ["CI"],
+  },
+  {
     id: "83",
     title: "Les Entreprises G&N – Boutique en ligne",
     description:

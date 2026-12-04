@@ -38,6 +38,8 @@ const TERMS_FR: Record<string, string> = {
   "web app": "app web",
   "client app": "app client",
   "restaurant app": "app restaurateur",
+  "QR menu": "menu QR",
+  "staff space": "espace personnel",
   "showcase site": "site vitrine",
   "field teams": "équipes terrain",
   "client space": "espace client",
@@ -362,6 +364,33 @@ const Wire = () => (
 );
 
 const defaultNodes: BackendNode[] = [
+  {
+    id: "rialto-room-api",
+    name: "Rialto Room Service API",
+    framework: "laravel",
+    summary:
+      "API du Room Service de l'Hôtel Rialto à San Pédro : les clients commandent en scannant un QR Code et le personnel traite les commandes en temps réel, de la cuisine à la réception.",
+    endpoints: 74,
+    migrations: 26,
+    tests: 322,
+    stack: ["Laravel 13", "PHP 8.5", "Sanctum", "Reverb", "PostgreSQL", "Redis", "Spatie Permission", "Spatie Activitylog", "Docker"],
+    clients: ["QR menu", "staff space"],
+    infra: ["PostgreSQL", "Redis queue", "Reverb websockets", "SMS · WhatsApp"],
+    highlights: [
+      "QR Codes par chambre, piscine et restaurant, révocables et comptés",
+      "Paiement Mobile Money via Jèko avec webhook, prix toujours recalculés côté serveur",
+      "Rôles cuisine, réception et administrateur, rapports et journal d'activité",
+    ],
+    en: {
+      summary: "API for Hôtel Rialto's room service in San Pédro: guests order by scanning a QR code and staff handle orders in real time, from the kitchen to the front desk.",
+      highlights: [
+        "QR codes per room, poolside and restaurant table, revocable and counted",
+        "Mobile Money payment through Jèko with a webhook, prices always recomputed on the server",
+        "Kitchen, front desk and administrator roles, reports and activity log",
+      ],
+    },
+    sample: ["POST", "/orders", 201],
+  },
   {
     id: "kawaida-api",
     name: "Kawaida API",

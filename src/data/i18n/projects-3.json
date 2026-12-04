@@ -460,5 +460,47 @@
       "objectives": "Offer a simple, reassuring wallet that works in a few taps: the QR card is both the payment identity and the entry point to every operation.",
       "results": "Home screen centred on the QR card with a hideable balance, send, top-up and withdrawal, QR scanning with sound feedback, detailed transaction history, push notifications, dark mode and animations. Visual identity and flows refined through client feedback."
     }
+  },
+  "94": {
+    "fr": {
+      "title": "KARICREM Cosmétiques – Boutique en ligne",
+      "description": "Boutique en ligne de KARICREM Cosmétiques, marque de soins pour le visage et le corps à Abidjan. Catalogue par gammes et par besoins de peau, fiches produits, panier, commande et suivi de livraison, avec une livraison confiée au service LeLivreur et un espace d'administration des commandes.",
+      "objectives": "Permettre à une marque de cosmétiques de vendre en ligne sans compte client : trouver le bon soin par gamme ou par besoin, commander en quelques étapes, payer à la livraison ou par Mobile Money, puis suivre sa commande avec sa référence et son téléphone.",
+      "results": "Accueil, boutique avec recherche, filtres par gamme et par besoin et tri par prix, pages gammes avec tableau comparatif et FAQ, fiches produits, panier, tunnel de commande, suivi de livraison, conseils beauté et contact. Côté admin : commandes, statuts de livraison, annulations et retours. L'intégration LeLivreur passe par une interface commune avec un mode simulation et des webhooks signés en HMAC. Tests de bout en bout avec Playwright."
+    },
+    "en": {
+      "title": "KARICREM Cosmetics – Online Store",
+      "description": "Online store for KARICREM Cosmetics, a face and body care brand based in Abidjan. Catalogue by product line and skin need, product pages, cart, checkout and delivery tracking, with delivery handled by the LeLivreur service and an admin area for orders.",
+      "objectives": "Let a cosmetics brand sell online without customer accounts: find the right product by line or skin need, order in a few steps, pay on delivery or by Mobile Money, then track the order with its reference and phone number.",
+      "results": "Home page, store with search, filters by product line and skin need and price sorting, product line pages with a comparison table and FAQ, product pages, cart, checkout, delivery tracking, beauty tips and contact. Admin side: orders, delivery statuses, cancellations and returns. The LeLivreur integration goes through a common interface with a simulation mode and HMAC-signed webhooks. End-to-end tests with Playwright."
+    }
+  },
+  "95": {
+    "fr": {
+      "title": "Hôtel Rialto – Menu Room Service",
+      "description": "Menu Room Service de l'Hôtel Rialto à San Pédro, ouvert en scannant un QR Code depuis une chambre, le bord de la piscine ou le restaurant. Le client consulte la carte, compose son panier, commande sans créer de compte, suit sa commande en temps réel et peut payer par Mobile Money.",
+      "objectives": "Permettre aux clients de l'hôtel de commander depuis leur téléphone, sans application ni compte : le QR Code identifie le lieu de livraison et la commande part directement en cuisine.",
+      "results": "Accueil personnalisé selon le lieu scanné, carte par catégories avec recherche, variantes et options, panier avec total estimé, commande, suivi en temps réel par WebSocket avec repli en polling, annulation et paiement Mobile Money (Wave, Orange, MTN, Moov, Djamo). Les appels liés au client partent du navigateur pour respecter les limites de l'API par adresse IP, et seul le menu est rendu côté serveur avec un cache de 60 secondes. Tests sur mobile et ordinateur avec Playwright."
+    },
+    "en": {
+      "title": "Hôtel Rialto – Room Service Menu",
+      "description": "Room service menu for Hôtel Rialto in San Pédro, opened by scanning a QR code from a room, the poolside or the restaurant. Guests browse the menu, fill their cart, order without an account, track their order in real time and can pay by Mobile Money.",
+      "objectives": "Let hotel guests order from their phone with no app and no account: the QR code identifies the delivery location and the order goes straight to the kitchen.",
+      "results": "Welcome screen tailored to the scanned location, menu by category with search, variants and options, cart with an estimated total, checkout, real-time tracking over WebSocket with a polling fallback, cancellation and Mobile Money payment (Wave, Orange, MTN, Moov, Djamo). Guest-related calls go out from the browser to respect the API's per-IP limits, and only the menu is rendered on the server with a 60-second cache. Tested on mobile and desktop with Playwright."
+    }
+  },
+  "96": {
+    "fr": {
+      "title": "Hôtel Rialto – Back-office du personnel",
+      "description": "Espace du personnel du Room Service de l'Hôtel Rialto : la cuisine reçoit et traite les commandes en temps réel, la réception suit les commandes et les paiements, et l'administration gère la carte, les emplacements et leurs QR Codes, les comptes et les rapports.",
+      "objectives": "Donner à chaque équipe de l'hôtel l'écran dont elle a besoin pour livrer vite : des commandes qui arrivent en direct avec alerte sonore, des statuts clairs du début à la fin, et des chiffres fiables pour la direction.",
+      "results": "Vue cuisine avec acceptation, refus et suivi des commandes, disponibilités des plats, suivi des commandes et des paiements à la réception, chambres, archives, rapports (synthèse, rapprochement, chambres, exceptions) et administration de la carte, des emplacements, des comptes, des notifications et des SMS. Rôles cuisine, réception et administrateur. L'API est appelée uniquement côté serveur (modèle BFF) et le jeton reste dans un cookie httpOnly."
+    },
+    "en": {
+      "title": "Hôtel Rialto – Staff Back Office",
+      "description": "Staff space for Hôtel Rialto's room service: the kitchen receives and handles orders in real time, the front desk tracks orders and payments, and administrators manage the menu, locations and their QR codes, accounts and reports.",
+      "objectives": "Give each hotel team the screen it needs to deliver fast: orders arriving live with a sound alert, clear statuses from start to finish, and reliable figures for management.",
+      "results": "Kitchen view to accept, refuse and progress orders, dish availability, order and payment tracking at the front desk, rooms, archives, reports (summary, reconciliation, rooms, exceptions) and administration of the menu, locations, accounts, notifications and SMS. Kitchen, front desk and administrator roles. The API is only called from the server (BFF pattern) and the token stays in an httpOnly cookie."
+    }
   }
 }

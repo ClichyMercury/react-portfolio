@@ -279,6 +279,58 @@ const defaultExperiences: Experience[] = [
     technologies: ["Flutter", "SvelteKit", "JavaScript", "TypeScript", "Dart", "Mobile Payments", "APIs", "State Management"],
   },
   {
+    id: "1a",
+    company: "TransfertCI",
+    role: { fr: "Responsable maintenance", en: "Maintenance Lead" },
+    period: { fr: "Juillet 2025 - Aujourd'hui", en: "July 2025 - Present" },
+    location: ABIDJAN_REMOTE,
+    type: "freelance",
+    description: {
+      fr: "Responsable de la maintenance de l'application mobile TransfertCI, la solution de recharge de crédit, de forfaits internet et d'appels sur les réseaux Orange, MTN et Moov avec paiement via Wave.",
+      en: "In charge of maintaining the TransfertCI mobile app, the solution for topping up airtime, data and call bundles on the Orange, MTN and Moov networks with payment via Wave.",
+    },
+    achievements: {
+      fr: [
+        "Maintenance corrective et évolutive de l'application mobile",
+        "Suivi de la stabilité et des performances en production",
+        "Correction des anomalies remontées par les utilisateurs",
+        "Publication des mises à jour sur les stores",
+      ],
+      en: [
+        "Corrective and evolutionary maintenance of the mobile app",
+        "Monitoring production stability and performance",
+        "Fixing issues reported by users",
+        "Shipping updates to the app stores",
+      ],
+    },
+    technologies: ["Flutter", "Dart", "Mobile Application Development", "Mobile Enterprise", "Mobile Payments", "APIs"],
+  },
+  {
+    id: "1b",
+    company: "Neuractif initiatives",
+    role: { fr: "Membre du personnel ingénieur", en: "Engineering Staff Member" },
+    period: { fr: "Mai 2025 - Aujourd'hui", en: "May 2025 - Present" },
+    location: ABIDJAN_REMOTE,
+    type: "professional",
+    description: {
+      fr: "Membre de l'équipe d'ingénierie de Neuractif initiatives, à temps plein et à distance. J'interviens aussi comme mentor auprès des apprenants du programme.",
+      en: "Full-time, remote member of the Neuractif initiatives engineering team. I also act as a mentor for the program's learners.",
+    },
+    achievements: {
+      fr: [
+        "Contribution aux projets techniques de l'équipe d'ingénierie",
+        "Mentorat des apprenants du programme",
+        "Participation à la stratégie et à l'analyse des besoins",
+      ],
+      en: [
+        "Contributed to the engineering team's technical projects",
+        "Mentored the program's learners",
+        "Took part in strategy and requirements analysis",
+      ],
+    },
+    technologies: ["Strategy", "Analytical Skills", "Mentoring"],
+  },
+  {
     id: "2",
     company: "Jèko",
     logo: "/images/jeko.jpeg",

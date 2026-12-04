@@ -8,6 +8,7 @@ import ProjectsGrid, { PROJECTS, PROJECT_COUNT } from "./ProjectsGrid";
 import SkillsSection from "./SkillsSection";
 import ExperienceSection from "./ExperienceSection";
 import TeamProjects from "./TeamProjects";
+import OpenSourceSection from "./OpenSourceSection";
 import ServerRoom, { BACKEND_NODES } from "./ServerRoom";
 import MissionDebriefs from "./MissionDebriefs";
 import ImperviousSection from "./ImperviousSection";
@@ -186,6 +187,7 @@ export const ProjectsPage = () => (
     </PageTitle>
     <Products />
     <TeamProjects />
+    <OpenSourceSection />
   </>
 );
 

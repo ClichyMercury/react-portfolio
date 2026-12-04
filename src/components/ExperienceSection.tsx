@@ -281,6 +281,7 @@ const defaultExperiences: Experience[] = [
   {
     id: "1a",
     company: "TransfertCI",
+    logo: "/images/transfertci.webp",
     role: { fr: "Responsable maintenance", en: "Maintenance Lead" },
     period: { fr: "Juillet 2025 - Aujourd'hui", en: "July 2025 - Present" },
     location: ABIDJAN_REMOTE,
@@ -308,6 +309,7 @@ const defaultExperiences: Experience[] = [
   {
     id: "1b",
     company: "Neuractif initiatives",
+    logo: "/images/neuractif.webp",
     role: { fr: "Membre du personnel ingénieur", en: "Engineering Staff Member" },
     period: { fr: "Mai 2025 - Aujourd'hui", en: "May 2025 - Present" },
     location: ABIDJAN_REMOTE,

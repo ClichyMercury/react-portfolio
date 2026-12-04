@@ -552,7 +552,7 @@ const defaultProjects: Project[] = [
     imageUrl: "/images/rialto-staff-preview.webp",
     technologies: ["SvelteKit", "Svelte 5", "TypeScript", "Tailwind CSS v4", "Laravel Reverb", "BFF", "Vitest", "Playwright"],
     category: "web",
-    featured: false,
+    featured: true,
     isPortrait: false,
     objectives:
       "Donner à chaque équipe de l'hôtel l'écran dont elle a besoin pour livrer vite : des commandes qui arrivent en direct avec alerte sonore, des statuts clairs du début à la fin, et des chiffres fiables pour la direction.",

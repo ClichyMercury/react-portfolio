@@ -7,6 +7,7 @@ import Counter from "./fx/Counter";
 import SectionRail from "./fx/SectionRail";
 import { PROJECT_COUNT } from "./ProjectsGrid";
 import Telemetry from "./Telemetry";
+import GitWrapped from "./GitWrapped";
 import { useLocale } from "@/i18n";
 
 interface Skill {
@@ -102,6 +103,7 @@ const SkillsSection = ({ skills = defaultSkills }: { skills?: Skill[] }) => {
         </div>
 
         <Telemetry />
+        <GitWrapped />
       </div>
     </section>
   );

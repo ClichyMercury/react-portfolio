@@ -86,6 +86,57 @@ for (const root of ROOTS) {
   }
 }
 
+const GITHUB_LOGIN = "ClichyMercury";
+const FIRST_YEAR = 2023;
+
+const fetchYear = (year) => {
+  const query = `query($login: String!, $from: DateTime!, $to: DateTime!) {
+    user(login: $login) {
+      contributionsCollection(from: $from, to: $to) {
+        contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
+      }
+    }
+  }`;
+  const out = execFileSync(
+    "gh",
+    ["api", "graphql", "-f", `query=${query}`, "-f", `login=${GITHUB_LOGIN}`, "-f", `from=${year}-01-01T00:00:00Z`, "-f", `to=${year}-12-31T23:59:59Z`],
+    { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
+  );
+  const calendar = JSON.parse(out).data.user.contributionsCollection.contributionCalendar;
+  const days = calendar.weeks
+    .flatMap((w) => w.contributionDays)
+    .filter((d) => d.date.startsWith(String(year)))
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  const months = Array.from({ length: 12 }, (_, i) => ({ month: `${year}-${String(i + 1).padStart(2, "0")}`, contributions: 0 }));
+  let activeDays = 0;
+  let longestStreak = 0;
+  let streak = 0;
+  for (const d of days) {
+    months[Number(d.date.slice(5, 7)) - 1].contributions += d.contributionCount;
+    if (d.contributionCount > 0) {
+      activeDays++;
+      streak++;
+      longestStreak = Math.max(longestStreak, streak);
+    } else {
+      streak = 0;
+    }
+  }
+  return { year, total: calendar.totalContributions, activeDays, longestStreak, months };
+};
+
+const previous = readJson(OUT);
+const years = [];
+for (let year = new Date().getFullYear(); year >= FIRST_YEAR; year--) {
+  try {
+    years.push(fetchYear(year));
+  } catch {
+    const kept = previous.years?.find((y) => y.year === year);
+    if (kept) years.push(kept);
+    console.warn(`telemetry: GitHub contributions for ${year} unavailable${kept ? ", kept previous data" : ""}`);
+  }
+}
+
 const data = {
   generatedAt: new Date().toISOString().slice(0, 10),
   months: keys.map((k) => ({ month: k, commits: perMonth[k] })),
@@ -93,6 +144,7 @@ const data = {
     .map(([name, s]) => ({ name, ...s }))
     .sort((a, b) => b.commits - a.commits),
   totals: { repos, commits },
+  years,
 };
 
 mkdirSync(new URL("../src/data/", import.meta.url), { recursive: true });

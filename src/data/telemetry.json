@@ -95,7 +95,7 @@
     },
     {
       "month": "2026-12",
-      "commits": 91
+      "commits": 92
     }
   ],
   "stacks": [
@@ -113,7 +113,7 @@
     },
     {
       "name": "React",
-      "commits": 316,
+      "commits": 317,
       "repos": 3,
       "last": "2026-12"
     },
@@ -162,14 +162,14 @@
   ],
   "totals": {
     "repos": 95,
-    "commits": 2854
+    "commits": 2855
   },
   "years": [
     {
       "year": 2026,
-      "total": 2703,
-      "activeDays": 296,
-      "longestStreak": 31,
+      "total": 2704,
+      "activeDays": 310,
+      "longestStreak": 56,
       "months": [
         {
           "month": "2026-01",
@@ -217,15 +217,15 @@
         },
         {
           "month": "2026-12",
-          "contributions": 152
+          "contributions": 153
         }
       ]
     },
     {
       "year": 2025,
       "total": 623,
-      "activeDays": 192,
-      "longestStreak": 13,
+      "activeDays": 209,
+      "longestStreak": 17,
       "months": [
         {
           "month": "2025-01",

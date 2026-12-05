@@ -55,6 +55,7 @@ const perMonth = Object.fromEntries(keys.map((k) => [k, 0]));
 const perStack = {};
 let repos = 0;
 let commits = 0;
+const localActiveDays = new Set();
 
 for (const root of ROOTS) {
   if (!existsSync(root)) continue;
@@ -65,13 +66,15 @@ for (const root of ROOTS) {
     try {
       log = execFileSync(
         "git",
-        ["-C", dir, "log", "--all", "--no-merges", "-i", "-E", `--author=${AUTHOR}`, `--since=${MONTHS} months ago`, "--format=%ad", "--date=format:%Y-%m"],
+        ["-C", dir, "log", "--all", "--no-merges", "-i", "-E", `--author=${AUTHOR}`, `--since=${MONTHS} months ago`, "--format=%ad", "--date=format:%Y-%m-%d"],
         { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }
       );
     } catch {
       continue;
     }
-    const dates = log.split("\n").filter(Boolean);
+    const days = log.split("\n").filter(Boolean);
+    for (const day of days) localActiveDays.add(day);
+    const dates = days.map((day) => day.slice(0, 7));
     if (!dates.length) continue;
     repos++;
     commits += dates.length;
@@ -105,36 +108,67 @@ const fetchYear = (year) => {
   const calendar = JSON.parse(out).data.user.contributionsCollection.contributionCalendar;
   const days = calendar.weeks
     .flatMap((w) => w.contributionDays)
-    .filter((d) => d.date.startsWith(String(year)))
-    .sort((a, b) => a.date.localeCompare(b.date));
+    .filter((d) => d.date.startsWith(String(year)));
+  return { year, total: calendar.totalContributions, days };
+};
 
-  const months = Array.from({ length: 12 }, (_, i) => ({ month: `${year}-${String(i + 1).padStart(2, "0")}`, contributions: 0 }));
-  let activeDays = 0;
-  let longestStreak = 0;
-  let streak = 0;
-  for (const d of days) {
-    months[Number(d.date.slice(5, 7)) - 1].contributions += d.contributionCount;
+const DAY_MS = 86_400_000;
+
+const streakRuns = (days) => {
+  const runs = [];
+  let run = null;
+  let prev = null;
+  for (const d of [...days].sort((a, b) => a.date.localeCompare(b.date))) {
+    const time = Date.parse(d.date);
+    const contiguous = prev !== null && time - prev === DAY_MS;
+    prev = time;
     if (d.contributionCount > 0) {
-      activeDays++;
-      streak++;
-      longestStreak = Math.max(longestStreak, streak);
+      if (run && contiguous) {
+        run.end = d.date;
+        run.length++;
+      } else {
+        run = { start: d.date, end: d.date, length: 1 };
+        runs.push(run);
+      }
     } else {
-      streak = 0;
+      run = null;
     }
   }
-  return { year, total: calendar.totalContributions, activeDays, longestStreak, months };
+  return runs;
+};
+
+const summarizeYear = ({ year, total, days }, runs, activity) => {
+  const months = Array.from({ length: 12 }, (_, i) => ({ month: `${year}-${String(i + 1).padStart(2, "0")}`, contributions: 0 }));
+  let activeDays = 0;
+  for (const d of days) {
+    months[Number(d.date.slice(5, 7)) - 1].contributions += d.contributionCount;
+    if (activity.get(d.date) > 0) activeDays++;
+  }
+  const first = `${year}-01-01`;
+  const last = `${year}-12-31`;
+  const longestStreak = Math.max(0, ...runs.filter((r) => r.end >= first && r.start <= last).map((r) => r.length));
+  return { year, total, activeDays, longestStreak, months };
 };
 
 const previous = readJson(OUT);
+const fetched = new Map();
+for (let year = new Date().getFullYear(); year >= FIRST_YEAR - 1; year--) {
+  try {
+    fetched.set(year, fetchYear(year));
+  } catch {
+    if (year >= FIRST_YEAR) console.warn(`telemetry: GitHub contributions for ${year} unavailable`);
+  }
+}
+const activity = new Map();
+for (const d of [...fetched.values()].flatMap((y) => y.days)) activity.set(d.date, d.contributionCount);
+for (const day of localActiveDays) if (activity.has(day) && !activity.get(day)) activity.set(day, 1);
+const runs = streakRuns([...activity].map(([date, contributionCount]) => ({ date, contributionCount })));
 const years = [];
 for (let year = new Date().getFullYear(); year >= FIRST_YEAR; year--) {
-  try {
-    years.push(fetchYear(year));
-  } catch {
-    const kept = previous.years?.find((y) => y.year === year);
-    if (kept) years.push(kept);
-    console.warn(`telemetry: GitHub contributions for ${year} unavailable${kept ? ", kept previous data" : ""}`);
-  }
+  const raw = fetched.get(year);
+  const kept = previous.years?.find((y) => y.year === year);
+  if (raw) years.push(summarizeYear(raw, runs, activity));
+  else if (kept) years.push(kept);
 }
 
 const data = {

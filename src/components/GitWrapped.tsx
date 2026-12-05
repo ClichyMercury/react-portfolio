@@ -4,13 +4,13 @@ import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "@/i18n";
 
 const USERNAME = "ClichyMercury";
-const YEAR = 2026;
-const PAGE = `https://git-wrapped.com/${YEAR}/${USERNAME}`;
 const CARD = `https://git-wrapped.com/api/github/wrapped-card?username=${USERNAME}&theme=2`;
 
 const GitWrapped = () => {
   const { pick } = useLocale();
   const [failed, setFailed] = useState(false);
+  const [year] = useState(() => new Date().getFullYear());
+  const PAGE = `https://git-wrapped.com/${year}/${USERNAME}`;
 
   if (failed) return null;
 
@@ -24,7 +24,7 @@ const GitWrapped = () => {
     >
       <div className="flex items-center gap-4 mb-5">
         <span className="font-mono text-[10px] uppercase tracking-[0.25em]" style={{ color: "var(--accent)" }}>
-          {`// github_wrapped_${YEAR}`}
+          {`// github_wrapped_${year}`}
         </span>
         <div className="flex-1 tentacle-line" />
       </div>
@@ -37,7 +37,7 @@ const GitWrapped = () => {
       >
         <img
           src={CARD}
-          alt={pick({ fr: `GitHub Wrapped ${YEAR} de @${USERNAME}`, en: `@${USERNAME}'s GitHub Wrapped ${YEAR}` })}
+          alt={pick({ fr: `GitHub Wrapped ${year} de @${USERNAME}`, en: `@${USERNAME}'s GitHub Wrapped ${year}` })}
           width={1200}
           height={630}
           loading="lazy"
@@ -53,7 +53,7 @@ const GitWrapped = () => {
         className="mt-3 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] hover:text-[var(--accent)] transition-colors"
         style={{ color: "var(--fg-faint)" }}
       >
-        git-wrapped.com/{YEAR}/{USERNAME}
+        git-wrapped.com/{year}/{USERNAME}
         <ArrowUpRight className="h-3 w-3" />
       </a>
     </motion.div>

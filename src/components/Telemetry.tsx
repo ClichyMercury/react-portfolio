@@ -32,12 +32,16 @@ const Telemetry = () => {
   const fmt = (key: string) => formatMonth(key, locale);
   const [hovered, setHovered] = useState<number | null>(null);
   const [showTable, setShowTable] = useState(false);
-  const { months, stacks, totals, generatedAt } = telemetry;
+  const { months, stacks, totals, generatedAt, years } = telemetry;
+  const [year, setYear] = useState(years[0].year);
+  const current = years.find((y) => y.year === year) ?? years[0];
+  const yearMonths = current.months;
+  const daysInYear = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 366 : 365;
 
-  const max = Math.max(...months.map((m) => m.commits), 1);
+  const max = Math.max(...yearMonths.map((m) => m.contributions), 1);
   const latest = months[months.length - 1].month;
-  const busiest = months.reduce((a, b) => (b.commits > a.commits ? b : a), months[0]);
-  const activeMonths = months.filter((m) => m.commits > 0).length;
+  const busiest = yearMonths.reduce((a, b) => (b.contributions > a.contributions ? b : a), yearMonths[0]);
+  const shortMonth = (key: string) => MONTH_NAMES[locale][Number(key.slice(5, 7)) - 1];
 
   const rings = useMemo(
     () =>
@@ -66,12 +70,37 @@ const Telemetry = () => {
 
       <div className="grid lg:grid-cols-5 gap-4">
         <div className="lg:col-span-3 panel rounded-xl p-5 sm:p-6 hud-corners">
+          <div className="flex flex-wrap gap-1.5 mb-6" role="tablist" aria-label={pick({ fr: "Année", en: "Year" })}>
+            {years.map((y) => {
+              const active = y.year === year;
+              return (
+                <button
+                  key={y.year}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setYear(y.year);
+                    setHovered(null);
+                  }}
+                  className="px-3 py-1.5 rounded font-mono text-[11px] tracking-[0.1em] transition-colors duration-300"
+                  style={{
+                    background: active ? "rgba(0,229,255,0.12)" : "transparent",
+                    border: `1px solid ${active ? "var(--accent)" : "var(--border-subtle)"}`,
+                    color: active ? "var(--accent)" : "var(--fg-muted)",
+                  }}
+                >
+                  {y.year}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
             {[
-              { label: "commits", value: totals.commits.toLocaleString(pick({ fr: "fr-FR", en: "en-US" })) },
-              { label: pick({ fr: "dépôts", en: "repositories" }), value: String(totals.repos) },
-              { label: pick({ fr: "mois actifs", en: "active months" }), value: `${activeMonths}/${months.length}` },
-              { label: pick({ fr: "mois record", en: "peak month" }), value: fmt(busiest.month) },
+              { label: "contributions", value: current.total.toLocaleString(pick({ fr: "fr-FR", en: "en-US" })) },
+              { label: pick({ fr: "jours actifs", en: "active days" }), value: `${current.activeDays}/${daysInYear}` },
+              { label: pick({ fr: "mois record", en: "peak month" }), value: busiest.contributions ? shortMonth(busiest.month) : "—" },
+              { label: pick({ fr: "plus longue série", en: "longest streak" }), value: pick({ fr: `${current.longestStreak} j`, en: `${current.longestStreak} d` }) },
             ].map((k) => (
               <div key={k.label}>
                 <span className="block text-xl sm:text-2xl font-semibold leading-tight">{k.value}</span>
@@ -81,7 +110,7 @@ const Telemetry = () => {
           </div>
 
           <div className="flex items-center justify-between mb-2">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--fg-muted)" }}>{pick({ fr: `commits par mois · ${months.length} derniers mois`, en: `commits per month · last ${months.length} months` })}</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--fg-muted)" }}>{pick({ fr: `contributions github par mois · ${year}`, en: `github contributions per month · ${year}` })}</span>
             <button
               onClick={() => setShowTable((v) => !v)}
               className="font-mono text-[10px] uppercase tracking-[0.15em] transition-colors hover:text-[var(--accent)]"
@@ -94,55 +123,56 @@ const Telemetry = () => {
 
           {showTable ? (
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-x-4 gap-y-1 font-mono text-[11px]">
-              {months.map((m) => (
+              {yearMonths.map((m) => (
                 <div key={m.month} className="flex justify-between gap-2" style={{ color: "var(--fg-muted)" }}>
-                  <span style={{ color: "var(--fg-faint)" }}>{m.month}</span>
-                  <span>{m.commits}</span>
+                  <span style={{ color: "var(--fg-faint)" }}>{shortMonth(m.month)}</span>
+                  <span>{m.contributions}</span>
                 </div>
               ))}
             </div>
           ) : (
             <div className="relative">
               <div className="absolute inset-x-0 bottom-0 h-px" style={{ background: "var(--border-medium)" }} />
-              <div className="relative flex items-end gap-[2px] h-44" onMouseLeave={() => setHovered(null)}>
-                {months.map((m, i) => (
+              <div key={year} className="relative flex items-end gap-1 sm:gap-1.5 h-44" onMouseLeave={() => setHovered(null)}>
+                {yearMonths.map((m, i) => (
                   <div
                     key={m.month}
                     className="relative flex-1 h-full flex items-end"
                     onMouseEnter={() => setHovered(i)}
                     onFocus={() => setHovered(i)}
                     tabIndex={0}
-                    aria-label={`${fmt(m.month)}${pick({ fr: " :", en: ":" })} ${m.commits} commits`}
+                    aria-label={`${fmt(m.month)}${pick({ fr: " :", en: ":" })} ${m.contributions} contributions`}
                   >
                     <motion.div
                       className="w-full rounded-t"
                       style={{
                         background: "var(--accent)",
                         opacity: hovered === null || hovered === i ? 0.9 : 0.35,
-                        minHeight: m.commits ? 2 : 0,
+                        minHeight: m.contributions ? 2 : 0,
                       }}
                       initial={{ height: 0 }}
-                      whileInView={{ height: `${(m.commits / max) * 100}%` }}
+                      whileInView={{ height: `${(m.contributions / max) * 100}%` }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.6, delay: i * 0.025, ease: [0.19, 1, 0.22, 1] }}
+                      transition={{ duration: 0.6, delay: i * 0.03, ease: [0.19, 1, 0.22, 1] }}
                     />
                     {hovered === i && (
                       <div
                         className={`absolute bottom-full mb-2 z-10 px-2.5 py-1.5 rounded whitespace-nowrap font-mono text-[10px] pointer-events-none ${
-                          i < months.length / 3 ? "left-0" : i > (months.length * 2) / 3 ? "right-0" : "left-1/2 -translate-x-1/2"
+                          i < 4 ? "left-0" : i > 7 ? "right-0" : "left-1/2 -translate-x-1/2"
                         }`}
                         style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-medium)", color: "var(--fg)" }}
                       >
-                        {fmt(m.month)} · <span style={{ color: "var(--accent)" }}>{m.commits}</span> commits
+                        {fmt(m.month)} · <span style={{ color: "var(--accent)" }}>{m.contributions}</span> contributions
                       </div>
                     )}
                   </div>
                 ))}
               </div>
-              <div className="flex gap-[2px] mt-2">
-                {months.map((m, i) => (
+              <div className="flex gap-1 sm:gap-1.5 mt-2">
+                {yearMonths.map((m) => (
                   <span key={m.month} className="flex-1 text-center font-mono text-[9px]" style={{ color: "var(--fg-faint)" }}>
-                    {i % 6 === 0 || i === months.length - 1 ? fmt(m.month).replace(" 20", " '") : ""}
+                    <span className="sm:hidden">{shortMonth(m.month).charAt(0)}</span>
+                    <span className="hidden sm:inline">{shortMonth(m.month)}</span>
                   </span>
                 ))}
               </div>

@@ -13,6 +13,7 @@ import ServerRoom, { BACKEND_NODES } from "./ServerRoom";
 import MissionDebriefs from "./MissionDebriefs";
 import ImperviousSection from "./ImperviousSection";
 import KawaidaSection from "./KawaidaSection";
+import FintrumitesSection from "./FintrumitesSection";
 import ContactSection from "./ContactSection";
 import { PageTitle } from "./SectionHeader";
 import { useLocale, type Localized } from "@/i18n";
@@ -166,6 +167,7 @@ const Products = () => {
       </div>
       <KawaidaSection />
       <ImperviousSection />
+      <FintrumitesSection />
     </section>
   );
 };

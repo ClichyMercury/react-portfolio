@@ -3,7 +3,18 @@ import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const ROOTS = ["ReactVueAngular", "flutter_man", "svelte_man", "back end"].map((d) => join(homedir(), d));
+const ROOTS = [
+  "ReactVueAngular",
+  "flutter_man",
+  "svelte_man",
+  "back end",
+  "python",
+  "python/impervious",
+  "python/fintrumites",
+  "python/jeko-aml",
+  "javaman",
+  "AndroidStudioProjects",
+].map((d) => join(homedir(), d));
 const AUTHOR = "gaelelscientifico|ClichyMercury|GAEL SASSAN";
 const MONTHS = 24;
 const OUT = new URL("../src/data/telemetry.json", import.meta.url);
@@ -21,6 +32,8 @@ const detectStacks = (dir) => {
   if (existsSync(join(dir, "pubspec.yaml"))) stacks.add("Flutter");
   if (existsSync(join(dir, "composer.json"))) stacks.add("Laravel");
   if (existsSync(join(dir, "Cargo.toml"))) stacks.add("Rust");
+  if (existsSync(join(dir, "go.mod"))) stacks.add("Go");
+  if (["pyproject.toml", "requirements.txt"].some((f) => existsSync(join(dir, f)))) stacks.add("Python");
   const pkg = readJson(join(dir, "package.json"));
   const deps = { ...pkg.dependencies, ...pkg.devDependencies };
   const map = [
@@ -33,7 +46,8 @@ const detectStacks = (dir) => {
     ["@angular/core", "Angular"],
   ];
   for (const [dep, name] of map) if (deps[dep]) stacks.add(name);
-  if (deps.react && !deps.next) stacks.add("React");
+  if (deps["react-native"]) stacks.add("React Native");
+  else if (deps.react && !deps.next) stacks.add("React");
   if (!stacks.has("Flutter") && (existsSync(join(dir, "build.gradle.kts")) || existsSync(join(dir, "app/build.gradle.kts")))) stacks.add("Kotlin");
   if (!stacks.size && existsSync(join(dir, "package.json"))) stacks.add("Node.js");
   return [...stacks];

@@ -4,6 +4,9 @@ import { ArrowLeft, Download, Mail, Github, Linkedin, Globe, MapPin } from "luci
 import { PROFILE, PROFILE_I18N } from "./ProfessionalBio";
 import { EXPERIENCES, companyName } from "./ExperienceSection";
 import { SKILLS } from "./SkillsSection";
+import { KAWAIDA } from "./KawaidaSection";
+import { IMPERVIOUS } from "./ImperviousSection";
+import { FINTRUMITES } from "./FintrumitesSection";
 import { PROJECTS, PROJECT_COUNT } from "./ProjectsGrid";
 import { BACKEND_NODES, FRAMEWORKS } from "./ServerRoom";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -17,6 +20,18 @@ const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "")
 const domain = (url: string) => host(url).split("/")[0].replace(/^www\./, "");
 
 const DETAILED_EXPERIENCES = 3;
+
+const PRODUCTS = [
+  { product: KAWAIDA, text: KAWAIDA.tagline },
+  {
+    product: IMPERVIOUS,
+    text: {
+      fr: "Suite de sécurité : protection des sites contre les robots, recherche d'intrusions et sécurité des appareils.",
+      en: "Security suite: protecting websites from bots, looking for intrusions and keeping devices safe.",
+    },
+  },
+  { product: FINTRUMITES, text: FINTRUMITES.tagline },
+];
 
 const CvPage = () => {
   const { locale, pick, route } = useLocale();
@@ -32,7 +47,7 @@ const CvPage = () => {
 
   const endpoints = BACKEND_NODES.reduce((s, n) => s + n.endpoints, 0);
   const languages = SKILLS.filter((s) => s.category === "languages").map((s) => s.name);
-  const frameworks = SKILLS.filter((s) => s.category === "frameworks").map((s) => s.name).slice(0, 18);
+  const frameworks = SKILLS.filter((s) => s.category === "frameworks").map((s) => s.name).slice(0, 23);
   const tools = SKILLS.filter((s) => s.category === "tools").map((s) => s.name).slice(0, 12);
   const liveProjects = PROJECTS.filter((p) => p.featured && p.demoUrl).slice(0, 6).map((p) => localizeProject(p, locale));
   const generated = new Date().toLocaleDateString(locale === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -129,13 +144,24 @@ const CvPage = () => {
           ))}
         </section>
 
+        <CvHeading>{pick({ fr: "Mes produits", en: "My products" })}</CvHeading>
+        <section className="mb-6 print:mb-4 grid sm:grid-cols-3 print:grid-cols-3 gap-x-6 gap-y-2.5">
+          {PRODUCTS.map(({ product: p, text }) => (
+            <div key={p.id} className="cv-block">
+              <p className="font-semibold leading-snug">{p.name}</p>
+              <p className="leading-snug" style={{ color: "#3B4250" }}>{pick(text)}</p>
+              <a href={p.site} className="font-mono text-[10px]" style={{ color: "#0B7285" }}>{domain(p.site)}</a>
+            </div>
+          ))}
+        </section>
+
         <CvHeading>{pick({ fr: "Projets en ligne sélectionnés", en: "Selected live projects" })}</CvHeading>
-        <section className="mb-6 print:mb-4 grid sm:grid-cols-2 print:grid-cols-2 gap-x-6 gap-y-2.5">
+        <section className="mb-6 print:mb-4 grid sm:grid-cols-2 print:grid-cols-3 gap-x-6 gap-y-2.5 print:gap-y-1.5">
           {liveProjects.map((p) => (
             <div key={p.id} className="cv-block">
               <p className="font-semibold leading-snug">{p.title}</p>
               <p className="font-mono text-[10px]" style={{ color: "#6B7280" }}>
-                {p.technologies.slice(0, 4).join(" · ")}
+                {p.technologies.slice(0, 3).join(" · ")}
               </p>
               <a href={p.demoUrl} className="font-mono text-[10px]" style={{ color: "#0B7285" }}>{domain(p.demoUrl ?? "")}</a>
             </div>

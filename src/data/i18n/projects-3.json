@@ -114,15 +114,15 @@
   "67": {
     "fr": {
       "title": "FinSim – Simulateur de Marché Financier",
-      "description": "Simulateur de marché financier gamifié pour Android et iOS, construit en Kotlin Multiplatform (KMP) avec une base de code partagée. Logique métier centralisée dans un module shared, UI native via Jetpack Compose (Android) et SwiftUI (iOS). Trade en temps réel sur des données de marché réelles : Forex, Crypto et bientôt BRVM, avec flux de prix WebSocket et cache Redis pour la performance.",
-      "objectives": "Explorer Kotlin Multiplatform sur un cas d'usage exigeant — un simulateur de trading temps réel — pour mutualiser la logique métier entre Android et iOS tout en conservant une UI 100% native sur chaque plateforme. Démocratiser l'apprentissage des marchés financiers (Forex, Crypto, BRVM) via une expérience gamifiée et sans risque.",
-      "results": "Application multiplateforme avec un seul langage (Kotlin) pour deux plateformes, backend Ktor en architecture hexagonale, PostgreSQL pour la persistance, Redis pour le cache temps réel et WebSocket pour les flux de prix. API locale containerisée Docker, UI native Jetpack Compose / SwiftUI, intégration de données de marché réelles Forex et Crypto (BRVM à venir)."
+      "description": "Simulateur de marché financier gamifié pour Android, iPhone et le web, construit en Kotlin Multiplatform avec une interface partagée en Compose Multiplatform. On y passe des ordres fictifs sur de vraies cryptomonnaies, aux prix fournis par CoinGecko ; les actions et la BRVM sont prévues ensuite.",
+      "objectives": "Explorer Kotlin Multiplatform sur un cas exigeant, un simulateur de trading, en partageant la logique et l'interface entre toutes les plateformes. Rendre l'apprentissage des marchés financiers accessible, sans risquer d'argent réel.",
+      "results": "Un seul langage, du serveur aux applications : portefeuille fictif, ordres d'achat et de vente, courbe du portefeuille et historique. L'API Ktor s'appuie sur PostgreSQL et Redis, met les ordres en pause quand un prix est périmé et tourne sous Docker. L'app iPhone est en bêta sur TestFlight."
     },
     "en": {
       "title": "FinSim – Financial Market Simulator",
-      "description": "Gamified financial market simulator for Android and iOS, built with Kotlin Multiplatform (KMP) on a shared codebase. Business logic is centralized in a shared module, with native UI via Jetpack Compose (Android) and SwiftUI (iOS). Real-time trading on real market data: Forex, Crypto and soon BRVM, with WebSocket price feeds and Redis caching for performance.",
-      "objectives": "Explore Kotlin Multiplatform on a demanding use case — a real-time trading simulator — to share business logic between Android and iOS while keeping a 100% native UI on each platform. Make learning about financial markets (Forex, Crypto, BRVM) accessible through a gamified, risk-free experience.",
-      "results": "Cross-platform app with a single language (Kotlin) for two platforms, a Ktor backend with hexagonal architecture, PostgreSQL for persistence, Redis for real-time caching and WebSocket for price feeds. Dockerized local API, native Jetpack Compose / SwiftUI UI, and integration of real Forex and Crypto market data (BRVM coming soon)."
+      "description": "Gamified financial market simulator for Android, iPhone and the web, built with Kotlin Multiplatform and a shared Compose Multiplatform interface. Users place simulated orders on real cryptocurrencies, at prices supplied by CoinGecko; stocks and the BRVM exchange are planned next.",
+      "objectives": "Explore Kotlin Multiplatform on a demanding use case, a trading simulator, by sharing both logic and interface across every platform. Make learning about financial markets accessible without risking real money.",
+      "results": "A single language from server to apps: simulated portfolio, buy and sell orders, portfolio curve and history. The Ktor API relies on PostgreSQL and Redis, pauses orders when a price is stale and runs on Docker. The iPhone app is in beta on TestFlight."
     }
   },
   "68": {
@@ -501,6 +501,76 @@
       "description": "Staff space for Hôtel Rialto's room service: the kitchen receives and handles orders in real time, the front desk tracks orders and payments, and administrators manage the menu, locations and their QR codes, accounts and reports.",
       "objectives": "Give each hotel team the screen it needs to deliver fast: orders arriving live with a sound alert, clear statuses from start to finish, and reliable figures for management.",
       "results": "Kitchen view to accept, refuse and progress orders, dish availability, order and payment tracking at the front desk, rooms, archives, reports (summary, reconciliation, rooms, exceptions) and administration of the menu, locations, accounts, notifications and SMS. Kitchen, front desk and administrator roles. The API is only called from the server (BFF pattern) and the token stays in an httpOnly cookie."
+    }
+  },
+  "97": {
+    "fr": {
+      "title": "MonBilan – Gestion d'activité hors connexion",
+      "description": "Application de gestion des Entreprises G&N, producteur à Abidjan : ventes, dépenses, production, stock, trésorerie, clients et marketing réunis dans un seul outil, installable sur téléphone et ordinateur. La saisie continue sans réseau et part seule au retour de la connexion.",
+      "objectives": "Donner à la gérante une vue claire de son activité au quotidien : ce qui est vendu, ce qui reste en stock, l'argent disponible en espèces et sur chaque compte mobile money, et les clients à relancer.",
+      "results": "Tableau de bord mensuel avec points à traiter, journal des opérations, stock et inventaires, rapprochement de la trésorerie par canal de paiement, relance des clients sur WhatsApp, suivi marketing et import Excel avec essai à blanc et sans doublons. File d'attente hors connexion, clôture des mois, historique des modifications et rôles (administration, saisie, lecture) appliqués en base avec RLS."
+    },
+    "en": {
+      "title": "MonBilan – Offline-Ready Business Management",
+      "description": "Management app for Les Entreprises G&N, a producer in Abidjan: sales, expenses, production, stock, cash, customers and marketing in a single tool that installs on phones and computers. Data entry keeps working without a network and syncs on its own once the connection is back.",
+      "objectives": "Give the owner a clear daily view of the business: what has been sold, what is left in stock, the money available in cash and in each mobile money account, and which customers to follow up with.",
+      "results": "Monthly dashboard with action items, operations journal, stock and inventory counts, cash reconciliation by payment channel, customer follow-up on WhatsApp, marketing tracking, and Excel import with a dry run and duplicate protection. Offline queue, month closing, change history and roles (admin, data entry, read-only) enforced in the database with RLS."
+    }
+  },
+  "98": {
+    "fr": {
+      "title": "Yamo – Application Mobile de Rencontre",
+      "description": "J'ai travaillé sur Yamo, une application iOS et Android de rencontres sérieuses en Côte d'Ivoire. Découverte de profils par glissement ou en grille, matchs, messagerie, stories, communautés par centre d'intérêt et vérification d'identité facultative.",
+      "objectives": "Fiabiliser l'application avant sa mise en service : sécuriser les données, rendre les erreurs compréhensibles, corriger les parcours d'inscription et de messagerie, et la mettre en conformité avec ses conditions d'utilisation et sa politique de confidentialité.",
+      "results": "Serveur porté vers les Edge Functions Supabase, passage au SDK Expo 58, inscription par téléphone avec mot de passe et sans SMS, récupération par e-mail de secours, messagerie améliorée, signalement et blocage depuis chaque profil, outils de modération et tests d'intégration lancés à chaque pull request."
+    },
+    "en": {
+      "title": "Yamo – Dating Mobile App",
+      "description": "I worked on Yamo, an iOS and Android app for serious dating in Côte d'Ivoire. Profile discovery by swiping or in a grid, matches, messaging, stories, interest-based communities and optional identity verification.",
+      "objectives": "Make the app reliable before launch: secure the data, make errors understandable, fix the sign-up and messaging flows, and bring it in line with its terms of use and privacy policy.",
+      "results": "Server ported to Supabase Edge Functions, upgrade to Expo SDK 58, phone sign-up with a password and no SMS, recovery through a backup email, improved messaging, reporting and blocking from every profile, moderation tools, and integration tests run on every pull request."
+    }
+  },
+  "99": {
+    "fr": {
+      "title": "Yamo – Site Web & Espace Membre",
+      "description": "J'ai travaillé sur yamo.pro, la version web de Yamo : page de présentation, inscription, espace membre et administration. Le site partage la base de données et l'API de l'application mobile, avec un seul compte par membre.",
+      "objectives": "Offrir les mêmes fonctions que l'application directement dans le navigateur, sur téléphone comme sur ordinateur, et y proposer les paiements par mobile money ou carte bancaire.",
+      "results": "Site branché sur la vraie base et l'API de l'application, espace membre et administration alignés sur le mobile, paiements Paystack, connexion par téléphone sans SMS, référencement, textes légaux et installation sur l'écran d'accueil (PWA)."
+    },
+    "en": {
+      "title": "Yamo – Website & Member Area",
+      "description": "I worked on yamo.pro, the web version of Yamo: landing page, sign-up, member area and administration. The site shares its database and API with the mobile app, with a single account per member.",
+      "objectives": "Offer the same features as the app directly in the browser, on phones and computers, and provide payments by mobile money or bank card there.",
+      "results": "Site connected to the app's live database and API, member area and administration aligned with mobile, Paystack payments, phone login without SMS, SEO, legal pages and home-screen installation (PWA)."
+    }
+  },
+  "100": {
+    "fr": {
+      "title": "Jèko Business – App Marchand",
+      "description": "J'ai travaillé sur Jèko Business, l'application qui permet aux commerçants d'encaisser les paiements mobile money avec un seul QR code, de suivre leurs ventes et de retirer leur argent. Elle est disponible sur l'App Store et Google Play.",
+      "objectives": "Donner au commerçant une caisse dans son téléphone : encaisser quel que soit l'opérateur, voir chaque paiement arriver et disposer de son argent rapidement.",
+      "results": "Au sein de l'équipe, j'ai notamment travaillé sur l'encaissement MTN et Moov par QR code, les paiements Wave et Djamo, les liens de paiement, les retraits vers un contact ou un compte bancaire, l'annonce vocale des transactions, la gestion du boîtier JekoBox et l'affichage immédiat des données déjà chargées."
+    },
+    "en": {
+      "title": "Jèko Business – Merchant App",
+      "description": "I worked on Jèko Business, the app that lets merchants collect mobile money payments with a single QR code, track their sales and withdraw their money. It is available on the App Store and Google Play.",
+      "objectives": "Put a till in the merchant's phone: get paid whatever the operator, see every payment come in and access the money quickly.",
+      "results": "As part of the team, my work included MTN and Moov QR collection, Wave and Djamo payments, payment links, withdrawals to a contact or bank account, voice announcement of transactions, JekoBox device management and instant display of previously loaded data."
+    }
+  },
+  "101": {
+    "fr": {
+      "title": "Ma Cantine Livreur – App Mobile",
+      "description": "Application mobile des livreurs de Ma Cantine, qui complète les apps client, restaurateur et administration. Le livreur y voit ses tournées du jour, les arrêts à desservir et les plats à remettre.",
+      "objectives": "Guider le livreur du retrait au restaurant jusqu'à la remise au client, et tenir la plateforme informée de chaque étape.",
+      "results": "Connexion par code reçu sur le téléphone, tournées du jour et à venir, démarrage de tournée, livraison confirmée par le code du client, signalement d'incident, historique, disponibilité et notifications. Les dernières données restent consultables quand le réseau coupe."
+    },
+    "en": {
+      "title": "Ma Cantine Driver – Mobile App",
+      "description": "Mobile app for Ma Cantine drivers, completing the customer, restaurant and admin apps. Drivers see their tours for the day, the stops to serve and the dishes to hand over.",
+      "objectives": "Guide the driver from restaurant pick-up to customer hand-over, and keep the platform informed at every step.",
+      "results": "Sign-in with a code sent to the phone, today's and upcoming tours, tour start, delivery confirmed with the customer's code, incident reporting, history, availability and notifications. The latest data stays readable when the network drops."
     }
   }
 }

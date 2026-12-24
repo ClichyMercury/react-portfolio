@@ -5,7 +5,7 @@ import SectionRail from "./fx/SectionRail";
 import Counter from "./fx/Counter";
 import { useLocale, type Locale } from "@/i18n";
 
-type Framework = "laravel" | "adonis" | "nest" | "fastify";
+type Framework = "laravel" | "adonis" | "nest" | "fastify" | "ktor" | "python";
 
 interface BackendNode {
   id: string;
@@ -36,6 +36,8 @@ const TERMS_FR: Record<string, string> = {
   "client apps": "apps clientes",
   "SvelteKit front": "front SvelteKit",
   "web app": "app web",
+  "banking system": "système bancaire",
+  "web console": "console web",
   "client app": "app client",
   "restaurant app": "app restaurateur",
   "QR menu": "menu QR",
@@ -78,6 +80,8 @@ export const FRAMEWORKS: Record<Framework, { label: string; color: string; logo:
   adonis: { label: "AdonisJS", color: "#9B7BFF", logo: `${S}/adonisjs/9B7BFF` },
   nest: { label: "NestJS", color: "#F0506E", logo: `${S}/nestjs/E0234E` },
   fastify: { label: "Fastify", color: "#E2E8F0", logo: `${S}/fastify/E2E8F0` },
+  ktor: { label: "Ktor", color: "#B07CFF", logo: "/images/icons/ktor.svg" },
+  python: { label: "Python", color: "#FFD43B", logo: "/images/icons/python.svg" },
 };
 
 export const INSPECT_EVENT = "server-room:inspect";
@@ -417,6 +421,51 @@ const defaultNodes: BackendNode[] = [
       ],
     },
     sample: ["POST", "/public/r/{slug}/identify", 200],
+  },
+  {
+    id: "vigie-api",
+    name: "Vigie API",
+    framework: "python",
+    summary:
+      "API de Vigie, l'outil de conformité de la suite Fintrumites. Le système de l'établissement y envoie clients et opérations, et l'app mobile y valide les décaissements retenus.",
+    endpoints: 14,
+    tests: 3,
+    stack: ["Python 3.12", "SQLite", "Jinja2", "httpx", "Docker"],
+    clients: ["banking system", "mobile app", "web console"],
+    infra: ["SQLite", "Webhooks"],
+    highlights: [
+      "Contrôle d'un décaissement avant son exécution",
+      "Webhooks signés pour prévenir le système de l'établissement",
+      "Journal d'audit chaîné, où toute modification se voit",
+    ],
+    en: {
+      summary: "API for Vigie, the compliance tool in the Fintrumites suite. The institution's system sends customers and transactions to it, and the mobile app uses it to approve payouts on hold.",
+      highlights: ["Checks a payout before it is executed", "Signed webhooks to notify the institution's system", "Chained audit log in which any change shows"],
+    },
+    sample: ["POST", "/checks", 201],
+  },
+  {
+    id: "finsim-api",
+    name: "FinSim API",
+    framework: "ktor",
+    summary:
+      "API de FinSim, le simulateur de trading de la suite Fintrumites : comptes, marché, ordres fictifs et portefeuille, pour les apps Android, iPhone et web.",
+    endpoints: 17,
+    migrations: 4,
+    tests: 7,
+    stack: ["Ktor 2", "Kotlin", "Exposed", "PostgreSQL", "Redis", "Flyway", "JWT", "Docker"],
+    clients: ["mobile app", "web app"],
+    infra: ["PostgreSQL", "Redis", "CoinGecko"],
+    highlights: [
+      "Vrais prix crypto, gardés en cache dans Redis",
+      "Ordres mis en pause quand un prix est périmé",
+      "Sessions renouvelables et révocables sur tous les appareils",
+    ],
+    en: {
+      summary: "API for FinSim, the trading simulator in the Fintrumites suite: accounts, market, simulated orders and portfolio, for the Android, iPhone and web apps.",
+      highlights: ["Real crypto prices, cached in Redis", "Orders paused when a price is stale", "Sessions that can be renewed and revoked on every device"],
+    },
+    sample: ["GET", "/portfolio", 200],
   },
   {
     id: "transfertcm",

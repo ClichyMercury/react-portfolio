@@ -125,7 +125,7 @@ export const SERVICES: Record<ServiceKey, ServiceContent> = {
     cases: [
       { id: "83", title: "Les Entreprises G&N – Boutique en ligne", image: "/images/gn-entreprises-preview.webp", url: "https://lesentreprisesgn.com", place: ABIDJAN },
       { id: "77", title: "MIABA Group – Mobilité Premium en Afrique", image: "/images/miaba-landing-preview.webp", url: "https://miaba.africa", place: ABIDJAN },
-      { id: "45", title: "Alph Sécurité (Landing Page)", image: "/images/alph-securite-preview.webp", url: "https://www.alphsecurite.ci/", place: ABIDJAN },
+      { id: "45", title: "Alph Sécurité (Landing Page)", image: "/images/alph-securite-preview.webp", place: ABIDJAN },
       { id: "42", title: "Jeko Landing Page", image: "/images/jeko-landing-preview.webp", url: "https://jeko.africa", place: ABIDJAN },
       { id: "89", title: "APCI – Anciens Parlementaires de Côte d'Ivoire", image: "/images/apci-preview.webp", url: "https://apci-web.vercel.app/histoire", place: ABIDJAN },
       { id: "49", title: "Décor de Rêve – Site Vitrine", image: "/images/decor-de-reve-frontsite-preview.webp", url: "https://decor-de-reve-frontsite.vercel.app/", place: ABIDJAN },

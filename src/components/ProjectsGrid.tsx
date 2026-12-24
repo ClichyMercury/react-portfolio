@@ -516,7 +516,7 @@ const defaultProjects: Project[] = [
     imageUrl: "/images/karicrem-preview.webp",
     technologies: ["SvelteKit", "Svelte 5", "TypeScript", "Tailwind CSS v4", "Webhooks HMAC", "Playwright"],
     category: "e-commerce",
-    featured: false,
+    featured: true,
     isPortrait: false,
     objectives:
       "Permettre à une marque de cosmétiques de vendre en ligne sans compte client : trouver le bon soin par gamme ou par besoin, commander en quelques étapes, payer à la livraison ou par Mobile Money, puis suivre sa commande avec sa référence et son téléphone.",
@@ -558,6 +558,96 @@ const defaultProjects: Project[] = [
       "Donner à chaque équipe de l'hôtel l'écran dont elle a besoin pour livrer vite : des commandes qui arrivent en direct avec alerte sonore, des statuts clairs du début à la fin, et des chiffres fiables pour la direction.",
     results:
       "Vue cuisine avec acceptation, refus et suivi des commandes, disponibilités des plats, suivi des commandes et des paiements à la réception, chambres, archives, rapports (synthèse, rapprochement, chambres, exceptions) et administration de la carte, des emplacements, des comptes, des notifications et des SMS. Rôles cuisine, réception et administrateur. L'API est appelée uniquement côté serveur (modèle BFF) et le jeton reste dans un cookie httpOnly.",
+    demoUrl: "",
+    codeUrl: "",
+    countries: ["CI"],
+  },
+  {
+    id: "98",
+    title: "Yamo – Application Mobile de Rencontre",
+    description:
+      "J'ai travaillé sur Yamo, une application iOS et Android de rencontres sérieuses en Côte d'Ivoire. Découverte de profils par glissement ou en grille, matchs, messagerie, stories, communautés par centre d'intérêt et vérification d'identité facultative.",
+    imageUrl: "/images/yamo-mobile-preview.webp",
+    technologies: ["React Native", "Expo", "TypeScript", "Supabase", "Edge Functions", "PostgreSQL", "Realtime", "Push Notifications"],
+    category: "social",
+    featured: false,
+    isPortrait: true,
+    objectives:
+      "Fiabiliser l'application avant sa mise en service : sécuriser les données, rendre les erreurs compréhensibles, corriger les parcours d'inscription et de messagerie, et la mettre en conformité avec ses conditions d'utilisation et sa politique de confidentialité.",
+    results:
+      "Serveur porté vers les Edge Functions Supabase, passage au SDK Expo 58, inscription par téléphone avec mot de passe et sans SMS, récupération par e-mail de secours, messagerie améliorée, signalement et blocage depuis chaque profil, outils de modération et tests d'intégration lancés à chaque pull request.",
+    demoUrl: "",
+    codeUrl: "",
+    countries: ["CI"],
+  },
+  {
+    id: "99",
+    title: "Yamo – Site Web & Espace Membre",
+    description:
+      "J'ai travaillé sur yamo.pro, la version web de Yamo : page de présentation, inscription, espace membre et administration. Le site partage la base de données et l'API de l'application mobile, avec un seul compte par membre.",
+    imageUrl: "/images/yamo-web-preview.webp",
+    technologies: ["JavaScript", "HTML", "CSS", "Supabase", "Paystack", "PWA"],
+    category: "social",
+    featured: true,
+    isPortrait: false,
+    objectives:
+      "Offrir les mêmes fonctions que l'application directement dans le navigateur, sur téléphone comme sur ordinateur, et y proposer les paiements par mobile money ou carte bancaire.",
+    results:
+      "Site branché sur la vraie base et l'API de l'application, espace membre et administration alignés sur le mobile, paiements Paystack, connexion par téléphone sans SMS, référencement, textes légaux et installation sur l'écran d'accueil (PWA).",
+    demoUrl: "https://yamo.pro",
+    codeUrl: "",
+    countries: ["CI"],
+  },
+  {
+    id: "100",
+    title: "Jèko Business – App Marchand",
+    description:
+      "J'ai travaillé sur Jèko Business, l'application qui permet aux commerçants d'encaisser les paiements mobile money avec un seul QR code, de suivre leurs ventes et de retirer leur argent. Elle est disponible sur l'App Store et Google Play.",
+    imageUrl: "/images/jeko-marchand-preview.webp",
+    technologies: ["Flutter", "Dart", "Provider", "Hive", "Pusher", "OneSignal", "PostHog"],
+    category: "fintech",
+    featured: false,
+    isPortrait: true,
+    objectives:
+      "Donner au commerçant une caisse dans son téléphone : encaisser quel que soit l'opérateur, voir chaque paiement arriver et disposer de son argent rapidement.",
+    results:
+      "Au sein de l'équipe, j'ai notamment travaillé sur l'encaissement MTN et Moov par QR code, les paiements Wave et Djamo, les liens de paiement, les retraits vers un contact ou un compte bancaire, l'annonce vocale des transactions, la gestion du boîtier JekoBox et l'affichage immédiat des données déjà chargées.",
+    demoUrl: "https://apps.apple.com/ci/app/jeko-business/id6741108181",
+    codeUrl: "",
+    countries: ["CI"],
+  },
+  {
+    id: "101",
+    title: "Ma Cantine Livreur – App Mobile",
+    description:
+      "Application mobile des livreurs de Ma Cantine, qui complète les apps client, restaurateur et administration. Le livreur y voit ses tournées du jour, les arrêts à desservir et les plats à remettre.",
+    imageUrl: "/images/ma-cantine-livreur-preview.webp",
+    technologies: ["Flutter", "Riverpod", "go_router", "Dio", "Firebase Cloud Messaging", "Fastify"],
+    category: "e-commerce",
+    featured: false,
+    isPortrait: true,
+    objectives:
+      "Guider le livreur du retrait au restaurant jusqu'à la remise au client, et tenir la plateforme informée de chaque étape.",
+    results:
+      "Connexion par code reçu sur le téléphone, tournées du jour et à venir, démarrage de tournée, livraison confirmée par le code du client, signalement d'incident, historique, disponibilité et notifications. Les dernières données restent consultables quand le réseau coupe.",
+    demoUrl: "",
+    codeUrl: "",
+    countries: ["CI"],
+  },
+  {
+    id: "97",
+    title: "MonBilan – Gestion d'activité hors connexion",
+    description:
+      "Application de gestion des Entreprises G&N, producteur à Abidjan : ventes, dépenses, production, stock, trésorerie, clients et marketing réunis dans un seul outil, installable sur téléphone et ordinateur. La saisie continue sans réseau et part seule au retour de la connexion.",
+    imageUrl: "/images/monbilan-preview.webp",
+    technologies: ["SvelteKit", "Svelte 5", "TypeScript", "Tailwind CSS v4", "Supabase", "PostgreSQL", "Row Level Security", "PWA"],
+    category: "web",
+    featured: true,
+    isPortrait: false,
+    objectives:
+      "Donner à la gérante une vue claire de son activité au quotidien : ce qui est vendu, ce qui reste en stock, l'argent disponible en espèces et sur chaque compte mobile money, et les clients à relancer.",
+    results:
+      "Tableau de bord mensuel avec points à traiter, journal des opérations, stock et inventaires, rapprochement de la trésorerie par canal de paiement, relance des clients sur WhatsApp, suivi marketing et import Excel avec essai à blanc et sans doublons. File d'attente hors connexion, clôture des mois, historique des modifications et rôles (administration, saisie, lecture) appliqués en base avec RLS.",
     demoUrl: "",
     codeUrl: "",
     countries: ["CI"],
@@ -681,7 +771,7 @@ const defaultProjects: Project[] = [
       "Develop elegant showcase website with dynamic product management and simplified ordering process.",
     results:
       "Increased company visibility and streamlined customer ordering process through WhatsApp integration.",
-    demoUrl: "https://melouka.vercel.app/",
+    demoUrl: "",
     codeUrl: "",
     countries: ["CI"],
   },
@@ -1031,7 +1121,7 @@ const defaultProjects: Project[] = [
       "Revolutionize the African music and media ecosystem by creating sustainable bridges between artists, influencers, and brands, while developing new talents and producing large-scale cultural events.",
     results:
       "Over 6 years of expertise in the music industry, production of major events like FESTIGOLA Kinshasa 2024, development of recognized artists such as Barack La Voix d'Or, and creation of an authentic influence network across West Africa.",
-    demoUrl: "https://azprod.fr/",
+    demoUrl: "",
     codeUrl: "",
     countries: ["BE", "FR"],
   },
@@ -1247,7 +1337,7 @@ const defaultProjects: Project[] = [
       "Créer une solution fintech innovante combinant application mobile et API bancaire gamifiée. L’objectif est de promouvoir l’éducation financière en Afrique grâce à des fonctionnalités culturelles telles que les tontines numériques, un marketplace local et un système de récompenses interactif.",
     results:
       "Développement d’une architecture complète front–back : application Kotlin fluide avec Jetpack Compose et API Ktor performante. L’ensemble offre une expérience immersive avec gamification, modules éducatifs, et intégration des réalités africaines dans la gestion financière.",
-    demoUrl: "https://github.com/ClichyMercury/KotlinBankAPI",
+    demoUrl: "",
     codeUrl: "https://github.com/ClichyMercury/KotlinBankUI",
     countries: ["CI"],
   },
@@ -1319,7 +1409,7 @@ const defaultProjects: Project[] = [
       "Rediriger les utilisateurs vers les stores appropriés selon leur appareil et simplifier le parcours d'installation de l'application Jeko Business.",
     results:
       "Expérience fluide avec détection automatique de plateforme et redirection intelligente vers iOS ou Android.",
-    demoUrl: "https://link.jeko.africa",
+    demoUrl: "",
     codeUrl: "",
     countries: ["CI"],
   },
@@ -1355,7 +1445,7 @@ const defaultProjects: Project[] = [
       "Démocratiser l’accès à la sécurité privée en Afrique en proposant une solution simple, rapide et communautaire pour réserver des agents de sécurité et surveiller les zones à risque en temps réel.",
     results:
       "Mise en place d’une plateforme complète combinant application mobile et interface web, avec réservation d’agents, score de sécurité par zone, notifications en temps réel et système communautaire de vigilance.",
-    demoUrl: "https://www.alphsecurite.ci/",
+    demoUrl: "",
     codeUrl: "",
     countries: ["CI"],
   },
@@ -1373,7 +1463,7 @@ const defaultProjects: Project[] = [
       "Offrir aux utilisateurs un accès rapide et sécurisé à des services de sécurité privée à la demande, avec une expérience de réservation fluide et un suivi en temps réel des agents assignés.",
     results:
       "Interface moderne avec sélection de mission par catégorie, géolocalisation automatique, système de réservation en quelques clics et offres promotionnelles pour les nouveaux utilisateurs (-15% sur la première mission).",
-    demoUrl: "https://www.alphsecurite.ci/",
+    demoUrl: "",
     codeUrl: "",
     countries: ["CI"],
   },
@@ -1741,17 +1831,17 @@ const defaultProjects: Project[] = [
     id: "67",
     title: "FinSim – Simulateur de Marché Financier",
     description:
-      "Simulateur de marché financier gamifié pour Android et iOS, construit en Kotlin Multiplatform (KMP) avec une base de code partagée. Logique métier centralisée dans un module shared, UI native via Jetpack Compose (Android) et SwiftUI (iOS). Trade en temps réel sur des données de marché réelles : Forex, Crypto et bientôt BRVM, avec flux de prix WebSocket et cache Redis pour la performance.",
+      "Simulateur de marché financier gamifié pour Android, iPhone et le web, construit en Kotlin Multiplatform avec une interface partagée en Compose Multiplatform. On y passe des ordres fictifs sur de vraies cryptomonnaies, aux prix fournis par CoinGecko ; les actions et la BRVM sont prévues ensuite.",
     imageUrl: "/images/finsim-preview.webp",
-    technologies: ["Kotlin Multiplatform", "Jetpack Compose", "SwiftUI", "Ktor", "PostgreSQL", "Redis", "WebSocket", "Docker", "Hexagonal Architecture"],
+    technologies: ["Kotlin Multiplatform", "Compose Multiplatform", "Ktor", "PostgreSQL", "Redis", "Koin", "Docker"],
     category: "fintech",
     featured: true,
     isPortrait: false,
     objectives:
-      "Explorer Kotlin Multiplatform sur un cas d'usage exigeant — un simulateur de trading temps réel — pour mutualiser la logique métier entre Android et iOS tout en conservant une UI 100% native sur chaque plateforme. Démocratiser l'apprentissage des marchés financiers (Forex, Crypto, BRVM) via une expérience gamifiée et sans risque.",
+      "Explorer Kotlin Multiplatform sur un cas exigeant, un simulateur de trading, en partageant la logique et l'interface entre toutes les plateformes. Rendre l'apprentissage des marchés financiers accessible, sans risquer d'argent réel.",
     results:
-      "Application multiplateforme avec un seul langage (Kotlin) pour deux plateformes, backend Ktor en architecture hexagonale, PostgreSQL pour la persistance, Redis pour le cache temps réel et WebSocket pour les flux de prix. API locale containerisée Docker, UI native Jetpack Compose / SwiftUI, intégration de données de marché réelles Forex et Crypto (BRVM à venir).",
-    demoUrl: "",
+      "Un seul langage, du serveur aux applications : portefeuille fictif, ordres d'achat et de vente, courbe du portefeuille et historique. L'API Ktor s'appuie sur PostgreSQL et Redis, met les ordres en pause quand un prix est périmé et tourne sous Docker. L'app iPhone est en bêta sur TestFlight.",
+    demoUrl: "https://finsim.fintrumites.gsdot.dev",
     codeUrl: "",
     countries: ["BJ", "BF", "CI", "GW", "ML", "NE", "SN", "TG"],
   },
@@ -1805,7 +1895,7 @@ const defaultProjects: Project[] = [
       "Simplifier la gestion d'un abonnement IPTV pour l'utilisateur final : création de compte, rechargement et suivi des abonnements depuis un espace personnel clair, avec une landing page convaincante et un essai gratuit de 48h.",
     results:
       "Landing page sombre et moderne avec parcours d'inscription / connexion, mise en avant des chiffres clés (serveurs, nombre de chaînes, essai gratuit 48h), statut des serveurs en ligne (Dream 4K) et espace personnel pour gérer ses accès et recharges.",
-    demoUrl: "https://nexstream.live",
+    demoUrl: "",
     codeUrl: "",
     countries: ["CI"],
   },

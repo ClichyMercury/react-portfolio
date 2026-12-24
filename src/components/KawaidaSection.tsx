@@ -1,53 +1,52 @@
-import { motion } from "framer-motion";
-import { Nfc, ArrowUpRight } from "lucide-react";
-import { useLocale } from "@/i18n";
+import ProductPanel, { type Product } from "./ProductPanel";
 
-const SITE = "https://kawaida.gsdot.dev";
-const SIGNAL = "#E85D04";
-
-const KawaidaSection = () => {
-  const { pick } = useLocale();
-
-  return (
-    <section id="kawaida" className="px-6 py-2.5 relative">
-      <motion.a
-        href={SITE}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group relative z-10 max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center gap-6 p-6 sm:p-8 rounded-xl panel hud-corners transition-colors duration-300"
-        style={{ background: "var(--bg-card)" }}
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        data-cursor={pick({ fr: "visiter", en: "visit" })}
-      >
-        <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl" style={{ background: `${SIGNAL}1A`, color: SIGNAL }}>
-          <Nfc className="h-7 w-7" />
-        </span>
-        <div className="flex-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.25em] mb-2" style={{ color: SIGNAL }}>
-            {pick({ fr: "// mon produit", en: "// my product" })}
-          </p>
-          <p className="text-2xl sm:text-3xl font-semibold tracking-tight leading-tight">
-            Kawaida<span style={{ color: SIGNAL }}>.</span>{" "}
-            <span style={{ color: "var(--fg-muted)" }}>
-              {pick({
-                fr: "Fidélité, avis Google et quiz pour les restaurants d'Abidjan, d'un tap sur le téléphone.",
-                en: "Loyalty cards, Google reviews and quizzes for Abidjan restaurants, in one phone tap.",
-              })}
-            </span>
-          </p>
-        </div>
-        <span
-          className="flex items-center gap-2 self-start sm:self-auto px-5 py-2.5 rounded font-mono text-[11px] uppercase tracking-[0.15em] text-white transition-transform duration-300 group-hover:translate-x-1"
-          style={{ background: SIGNAL }}
-        >
-          {pick({ fr: "découvrir", en: "discover" })}<ArrowUpRight className="h-4 w-4" />
-        </span>
-      </motion.a>
-    </section>
-  );
+export const KAWAIDA: Product = {
+  id: "kawaida",
+  name: "Kawaida",
+  site: "https://kawaida.gsdot.dev",
+  signal: "#E85D04",
+  logo: "/images/logo-kawaida.webp",
+  tagline: {
+    fr: "Fidélité, avis Google et quiz pour les restaurants d'Abidjan, d'un tap sur le téléphone.",
+    en: "Loyalty cards, Google reviews and quizzes for Abidjan restaurants, in one phone tap.",
+  },
+  intro: {
+    fr: "Un présentoir avec un tag NFC et un QR code est posé sur la table. Le client approche son téléphone et une page web légère s'ouvre, sans application à installer. Le restaurateur suit tout depuis son propre espace.",
+    en: "A stand with an NFC tag and a QR code sits on the table. The customer brings their phone close and a lightweight web page opens, with no app to install. The restaurant owner follows everything from their own space.",
+  },
+  apps: [
+    {
+      name: { fr: "Page client", en: "Customer page" },
+      note: { fr: "Carte de fidélité sans application", en: "Loyalty card with no app" },
+      platforms: ["web", "nfc", "qr"],
+      text: {
+        fr: "La carte de tampons, le quiz de la semaine, les avis et les récompenses. Pensée pour rester rapide en 3G et sur les petits téléphones Android.",
+        en: "The stamp card, the weekly quiz, reviews and rewards. Designed to stay fast on 3G and on small Android phones.",
+      },
+      tech: ["SvelteKit", "TypeScript", "Tailwind CSS"],
+    },
+    {
+      name: { fr: "Kawaida Pro", en: "Kawaida Pro" },
+      note: { fr: "Back-office du restaurateur", en: "Back office for restaurant owners" },
+      platforms: ["web"],
+      text: {
+        fr: "Les clients inscrits, les récompenses à remettre, les avis, le classement du quiz et les messages WhatsApp prêts à envoyer.",
+        en: "Registered customers, rewards to hand out, reviews, the quiz leaderboard and WhatsApp messages ready to send.",
+      },
+      tech: ["SvelteKit", "TypeScript", "Tailwind CSS", "Playwright"],
+    },
+    {
+      name: { fr: "API Kawaida", en: "Kawaida API" },
+      note: { fr: "Serveur commun aux deux interfaces", en: "Server shared by both interfaces" },
+      text: {
+        fr: "Les règles de fidélité, les quiz, les avis et le consentement des clients, avec une protection contre les tampons abusifs.",
+        en: "Loyalty rules, quizzes, reviews and customer consent, with protection against stamp abuse.",
+      },
+      tech: ["Laravel", "PHP", "Redis", "Pest"],
+    },
+  ],
 };
+
+const KawaidaSection = () => <ProductPanel product={KAWAIDA} />;
 
 export default KawaidaSection;

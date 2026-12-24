@@ -193,7 +193,7 @@ const Telemetry = () => {
           </div>
           <ul className="space-y-2.5">
             {rings.map((s, i) => (
-              <li key={s.name} className="grid grid-cols-[88px_1fr_auto] items-center gap-3" title={pick({ fr: `${s.name} : ${s.commits} commits dans ${s.repos} dépôts, dernier commit ${fmt(s.last)}`, en: `${s.name}: ${s.commits} commits in ${s.repos} repos, last commit ${fmt(s.last)}` })}>
+              <li key={s.name} className="grid grid-cols-[104px_1fr_auto] items-center gap-3" title={pick({ fr: `${s.name} : ${s.commits} commits dans ${s.repos} dépôts, dernier commit ${fmt(s.last)}`, en: `${s.name}: ${s.commits} commits in ${s.repos} repos, last commit ${fmt(s.last)}` })}>
                 <span className="flex items-center gap-2 font-mono text-[11px] truncate" style={{ color: "var(--fg)" }}>
                   <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: RING_STYLE[s.ring].color }} />
                   {s.name}

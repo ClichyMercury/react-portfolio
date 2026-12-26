@@ -13,6 +13,7 @@ const ROLES: Localized<string[]> = {
 
 const HeroSection = () => {
   const ref = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
   const y = useTransform(scrollYProgress, [0, 0.6], [0, 100]);
@@ -30,10 +31,39 @@ const HeroSection = () => {
     return () => { clearInterval(roleTimer); clearInterval(clockTimer); };
   }, []);
 
+  // React n'écrit pas l'attribut muted dans le DOM : sans lui, Safari bloque la lecture automatique.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+
+    const play = () => {
+      if (video.paused && !document.hidden) video.play().catch(() => {});
+    };
+    const events = ["touchend", "click", "keydown"] as const;
+    const stopRetrying = () => events.forEach((e) => window.removeEventListener(e, play));
+
+    // Si le navigateur refuse (mode économie d'énergie), on réessaie au premier geste.
+    events.forEach((e) => window.addEventListener(e, play, { passive: true }));
+    video.addEventListener("playing", stopRetrying);
+    document.addEventListener("visibilitychange", play);
+    window.addEventListener("pageshow", play);
+    play();
+
+    return () => {
+      stopRetrying();
+      video.removeEventListener("playing", stopRetrying);
+      document.removeEventListener("visibilitychange", play);
+      window.removeEventListener("pageshow", play);
+    };
+  }, []);
+
   return (
     <section ref={ref} className="relative h-[120vh]">
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col">
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop

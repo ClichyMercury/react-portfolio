@@ -10,8 +10,8 @@ export const IMPERVIOUS: Product = {
   logo: "/images/logo-impervious.webp",
   tagline: { fr: "Le bouclier qui protège ce site contre les robots.", en: "The shield protecting this site from bots." },
   intro: {
-    fr: "Une suite de cybersécurité où chaque outil a un rôle : arrêter les attaques en direct, retrouver leurs traces après coup, ou protéger les personnes contre les arnaques. Chacun est écrit dans le langage le mieux adapté à son terrain.",
-    en: "A cybersecurity suite where each tool has one role: stopping attacks live, finding their traces afterwards, or protecting people from scams. Each one is written in the language that best suits its job.",
+    fr: "Une suite de cybersécurité où chaque outil a un rôle : trouver les failles avant la mise en ligne, arrêter les attaques en direct, retrouver leurs traces après coup, ou protéger les personnes contre les arnaques. Chacun est écrit dans le langage le mieux adapté à son terrain.",
+    en: "A cybersecurity suite where each tool has one role: finding flaws before going live, stopping attacks live, finding their traces afterwards, or protecting people from scams. Each one is written in the language that best suits its job.",
   },
   apps: [
     {
@@ -37,6 +37,18 @@ export const IMPERVIOUS: Product = {
       },
       tech: ["Go", "Docker"],
       url: `${SITE}/scanner.html`,
+    },
+    {
+      name: "Scan CI",
+      logo: "/images/logos-outils/scan-ci.webp",
+      note: { fr: "Contrôle du code avant la mise en ligne", en: "Code check before going live" },
+      platforms: ["terminal", "docker"],
+      text: {
+        fr: "Le contrôle avant la mise en ligne. À chaque pull request, sur GitHub ou GitLab, il cherche les failles du code, les dépendances vulnérables et les secrets oubliés, et peut bloquer le merge. Le code ne quitte jamais la machine.",
+        en: "The check before going live. On every pull request, on GitHub or GitLab, it looks for code flaws, vulnerable dependencies and forgotten secrets, and can block the merge. The code never leaves the machine.",
+      },
+      tech: ["Semgrep", "Trivy", "Gitleaks", "Docker"],
+      url: `${SITE}/scan-ci.html`,
     },
     {
       name: "Indicium",

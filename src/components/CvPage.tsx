@@ -26,8 +26,8 @@ const PRODUCTS = [
   {
     product: IMPERVIOUS,
     text: {
-      fr: "Suite de sécurité : protection des sites contre les robots, recherche d'intrusions et sécurité des appareils.",
-      en: "Security suite: protecting websites from bots, looking for intrusions and keeping devices safe.",
+      fr: "Suite de sécurité : protection des sites contre les robots, contrôle du code avant la mise en ligne, recherche d'intrusions et sécurité des appareils.",
+      en: "Security suite: protecting websites from bots, checking code before it goes live, looking for intrusions and keeping devices safe.",
     },
   },
   { product: FINTRUMITES, text: FINTRUMITES.tagline },

@@ -109,7 +109,7 @@ const ProductPanel = ({ product }: { product: Product }) => {
           <div className="overflow-hidden">
             <div className="px-6 sm:px-8 pt-6 pb-8" style={{ borderTop: "1px solid var(--border-subtle)" }}>
               <p className="max-w-3xl text-base leading-relaxed mb-6" style={{ color: "var(--fg-muted)" }}>{pick(intro)}</p>
-              <ul className={`grid gap-4 md:grid-cols-2 ${apps.length === 3 ? "lg:grid-cols-3" : ""}`}>
+              <ul className={`grid gap-4 md:grid-cols-2 ${apps.length % 2 ? "lg:grid-cols-3" : ""}`}>
                 {apps.map((app) => (
                   <li key={label(app.name)} className="flex flex-col gap-4 p-5 rounded-lg" style={{ background: "var(--bg-elevated)", border: "1px solid var(--border-subtle)" }}>
                     <div className="flex items-center gap-4">

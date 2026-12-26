@@ -197,6 +197,12 @@
     filter: grayscale(1) brightness(0.55) contrast(1.15);
   }
 
+  .duotone-video::-webkit-media-controls,
+  .duotone-video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+  }
+
   .scanlines {
     background: repeating-linear-gradient(
       to bottom,

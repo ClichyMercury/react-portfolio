@@ -14,6 +14,7 @@ const ROLES: Localized<string[]> = {
 const HeroSection = () => {
   const ref = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoBlocked, setVideoBlocked] = useState(false);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
   const y = useTransform(scrollYProgress, [0, 0.6], [0, 100]);
@@ -32,6 +33,7 @@ const HeroSection = () => {
   }, []);
 
   // React n'écrit pas l'attribut muted dans le DOM : sans lui, Safari bloque la lecture automatique.
+  // Si le navigateur refuse quand même (mode économie d'énergie), une image animée prend le relais.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -39,21 +41,16 @@ const HeroSection = () => {
     video.muted = true;
 
     const play = () => {
-      if (video.paused && !document.hidden) video.play().catch(() => {});
+      if (document.hidden || !video.paused) return;
+      video.play().catch((error: DOMException) => {
+        if (error.name === "NotAllowedError") setVideoBlocked(true);
+      });
     };
-    const events = ["touchend", "click", "keydown"] as const;
-    const stopRetrying = () => events.forEach((e) => window.removeEventListener(e, play));
-
-    // Si le navigateur refuse (mode économie d'énergie), on réessaie au premier geste.
-    events.forEach((e) => window.addEventListener(e, play, { passive: true }));
-    video.addEventListener("playing", stopRetrying);
     document.addEventListener("visibilitychange", play);
     window.addEventListener("pageshow", play);
     play();
 
     return () => {
-      stopRetrying();
-      video.removeEventListener("playing", stopRetrying);
       document.removeEventListener("visibilitychange", play);
       window.removeEventListener("pageshow", play);
     };
@@ -62,16 +59,25 @@ const HeroSection = () => {
   return (
     <section ref={ref} className="relative h-[120vh]">
       <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col">
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover duotone-video opacity-60"
-        >
-          <source src="/images/tentacules.MP4" type="video/mp4" />
-        </video>
+        {videoBlocked ? (
+          <img
+            src="/images/tentacules-loop.webp"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover duotone-video opacity-60"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            disablePictureInPicture
+            className="absolute inset-0 w-full h-full object-cover duotone-video opacity-60 pointer-events-none"
+          >
+            <source src="/images/tentacules-loop.mp4" type="video/mp4" />
+          </video>
+        )}
         <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(5,6,10,0.7), rgba(5,6,10,0.35) 40%, var(--bg))" }} />
         <div className="absolute inset-0 scanlines opacity-40 pointer-events-none" />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 40%, rgba(0,229,255,0.06), transparent 60%)" }} />

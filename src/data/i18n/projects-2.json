@@ -111,20 +111,6 @@
       "results": "Real-time score updates, a smooth dark interface suited to long sessions, and seamless odds integration for an immersive betting experience."
     }
   },
-  "37": {
-    "fr": {
-      "title": "Kotlin Bank UI & API",
-      "description": "Suite bancaire complète alliant une application mobile Kotlin moderne (Jetpack Compose) et une API backend Ktor gamifiée, conçue pour démocratiser l’éducation financière en Afrique à travers la gamification et les fonctionnalités locales.",
-      "objectives": "Créer une solution fintech innovante combinant application mobile et API bancaire gamifiée. L’objectif est de promouvoir l’éducation financière en Afrique grâce à des fonctionnalités culturelles telles que les tontines numériques, un marketplace local et un système de récompenses interactif.",
-      "results": "Développement d’une architecture complète front–back : application Kotlin fluide avec Jetpack Compose et API Ktor performante. L’ensemble offre une expérience immersive avec gamification, modules éducatifs, et intégration des réalités africaines dans la gestion financière."
-    },
-    "en": {
-      "title": "Kotlin Bank UI & API",
-      "description": "Complete banking suite combining a modern Kotlin mobile app (Jetpack Compose) and a gamified Ktor backend API, designed to make financial education accessible across Africa through gamification and local features.",
-      "objectives": "Build an innovative fintech solution combining a mobile app and a gamified banking API. The goal is to promote financial education in Africa through culturally relevant features such as digital tontines, a local marketplace and an interactive rewards system.",
-      "results": "Development of a complete front-to-back architecture: a smooth Kotlin app built with Jetpack Compose and a high-performance Ktor API. Together they deliver an immersive experience with gamification, educational modules and the integration of African realities into money management."
-    }
-  },
   "40": {
     "fr": {
       "title": "Jeko Pay – Nouvelle Page de Checkout",

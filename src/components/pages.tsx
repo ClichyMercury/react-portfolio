@@ -25,7 +25,7 @@ const COUNTRY_COUNT = new Set(PROJECTS.flatMap((p) => p.countries ?? [])).size;
 
 const CLIENTS = ["Bridge Bank Group", "Transfert CI", "Ma Cantine", "Yemo", "Adjemin", "Jèko", "MaCom", "Medical Technology Partners"];
 
-const PERSONAL_IDS = new Set(["2", "6", "8", "9", "17", "35", "36", "37", "67"]);
+const PERSONAL_IDS = new Set(["2", "6", "8", "9", "17", "35", "36", "67"]);
 const WEB_POOL = PROJECTS.filter((p) => p.featured && !p.isPortrait && !PERSONAL_IDS.has(p.id));
 const MOBILE_POOL = PROJECTS.filter((p) => p.isPortrait && !PERSONAL_IDS.has(p.id));
 

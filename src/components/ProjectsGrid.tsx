@@ -703,7 +703,7 @@ const defaultProjects: Project[] = [
     results:
       "Composition de tenue sur mannequin 2D, évaluation avec un score d'harmonie et des pistes d'amélioration, suggestions à partir d'une pièce, catalogue de looks par style et occasion, guide des couleurs, favoris et tenues sauvegardées, et suggestions calculées sur l'appareil hors ligne. L'app tourne sur un serveur simulé intégré dont le contrat d'API est documenté en OpenAPI pour le futur back-end Laravel.",
     demoUrl: "",
-    codeUrl: "https://github.com/ClichyMercury/herycia",
+    codeUrl: "",
     countries: ["CI"],
   },
   {
@@ -1339,24 +1339,6 @@ const defaultProjects: Project[] = [
       "Mise à jour en temps réel des scores, interface fluide et foncée adaptée aux sessions prolongées, et intégration transparente des cotes pour une expérience de pari immersive.",
     demoUrl: "",
     codeUrl: "",
-    countries: ["CI"],
-  },
-  {
-    id: "37",
-    title: "Kotlin Bank UI & API",
-    description:
-      "Suite bancaire complète alliant une application mobile Kotlin moderne (Jetpack Compose) et une API backend Ktor gamifiée, conçue pour démocratiser l’éducation financière en Afrique à travers la gamification et les fonctionnalités locales.",
-    imageUrl: "/images/kotlinbank-suite-preview.jpeg",
-    technologies: ["Kotlin", "Jetpack Compose", "Ktor", "Material 3", "MVVM", "StateFlow", "PostgreSQL", "JWT Auth", "REST API"],
-    category: "fintech",
-    featured: false,
-    isPortrait: true,
-    objectives:
-      "Créer une solution fintech innovante combinant application mobile et API bancaire gamifiée. L’objectif est de promouvoir l’éducation financière en Afrique grâce à des fonctionnalités culturelles telles que les tontines numériques, un marketplace local et un système de récompenses interactif.",
-    results:
-      "Développement d’une architecture complète front–back : application Kotlin fluide avec Jetpack Compose et API Ktor performante. L’ensemble offre une expérience immersive avec gamification, modules éducatifs, et intégration des réalités africaines dans la gestion financière.",
-    demoUrl: "",
-    codeUrl: "https://github.com/ClichyMercury/KotlinBankUI",
     countries: ["CI"],
   },
   {

@@ -42,7 +42,7 @@ export const IMPERVIOUS: Product = {
       name: "Indicium",
       logo: "/images/logos-outils/indicium.webp",
       note: { fr: "Audit hors ligne, en terminal ou en app de bureau", en: "Offline audit, in the terminal or as a desktop app" },
-      platforms: ["terminal", "docker"],
+      platforms: ["terminal", "mac", "windows", "linux", "docker"],
       text: {
         fr: "L'audit après attaque. Il lit les journaux d'un site, d'une API ou d'un serveur et en tire un rapport de preuves. Rien ne sort de la machine.",
         en: "The post-attack audit. It reads the logs of a website, API or server and turns them into an evidence report. Nothing leaves the machine.",

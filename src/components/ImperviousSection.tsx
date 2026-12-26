@@ -53,11 +53,11 @@ export const IMPERVIOUS: Product = {
     {
       name: "Invictum",
       logo: "/images/logos-outils/invictum.webp",
-      note: { fr: "App grand public, en bêta", en: "Consumer app, in beta" },
+      note: { fr: "App mobile et de bureau, en bêta", en: "Mobile and desktop app, in beta" },
       platforms: ["android", "iphone", "mac", "windows"],
       text: {
-        fr: "Contre les arnaques au mobile money : sur Android, le téléphone prévient à voix haute quand un appelant réclame un code. Sur ordinateur, il signale ce qui s'installe sans accord.",
-        en: "Against mobile money scams: on Android, the phone warns out loud when a caller asks for a code. On computers, it flags anything that installs itself without consent.",
+        fr: "Contre les arnaques au mobile money : sur Android, le téléphone prévient à voix haute quand un appelant réclame un code. L'app de bureau, sur Mac et Windows, signale ce qui s'installe sans accord.",
+        en: "Against mobile money scams: on Android, the phone warns out loud when a caller asks for a code. The desktop app, on Mac and Windows, flags anything that installs itself without consent.",
       },
       tech: ["Kotlin", "Swift", "Go"],
       url: `${SITE}/invictum.html`,

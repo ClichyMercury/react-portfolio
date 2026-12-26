@@ -455,6 +455,24 @@ const ProjectsGrid = ({ projects: sourceProjects = defaultProjects }: ProjectsGr
 // Real projects based on your LinkedIn profile
 const defaultProjects: Project[] = [
   {
+    id: "102",
+    title: "La Ruelle – Publicité dans les taxis",
+    description:
+      "Site de La Ruelle, régie de publicité à Abidjan qui place des affiches A5 au dos des sièges avant des taxis communaux de Cocody. Il présente l'offre aux annonceurs, montre comment chaque affiche est contrôlée sur le terrain et recueille les demandes de devis et les candidatures de chauffeurs.",
+    imageUrl: "/images/la-ruelle-preview.webp",
+    technologies: ["SvelteKit", "Svelte 5", "TypeScript", "QR Code", "OpenStreetMap", "Google Apps Script", "Docker", "Vercel"],
+    category: "web",
+    featured: true,
+    isPortrait: false,
+    objectives:
+      "Convaincre écoles, marques et agences avec une publicité qu'elles peuvent vérifier : comprendre l'offre, estimer les contacts d'une campagne et demander un devis en quelques minutes, sur WhatsApp ou par formulaire.",
+    results:
+      "Simulateur de campagne selon le nombre de taxis et la durée, carte interactive des secteurs de Cocody, exemple de rapport avec photos horodatées, pages de campagne avec QR code et suivi UTM, fiche de l'offre en PDF et formulaires reliés à Google Sheets. Les textes et les chiffres se modifient dans des fichiers JSON, sans toucher au code.",
+    demoUrl: "https://laruelleweb.vercel.app",
+    codeUrl: "",
+    countries: ["CI"],
+  },
+  {
     id: "91",
     title: "Kawaida – Page client NFC",
     description:

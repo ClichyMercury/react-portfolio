@@ -18,13 +18,13 @@
       "title": "Herycia – Styliste Mobile",
       "description": "Application mobile qui aide à composer ses tenues : on choisit ses pièces et leurs couleurs, un mannequin virtuel les habille en direct selon la silhouette (droite, sablier, ample), puis l'app évalue l'harmonie de la tenue et propose des améliorations. Elle inclut un catalogue de looks, un guide des couleurs et des favoris.",
       "objectives": "Donner à chacun des conseils de style simples et bienveillants : partir d'une pièce pour obtenir des tenues complètes, ou composer une tenue entière et comprendre pourquoi les couleurs fonctionnent ensemble, avec des explications sans jugement.",
-      "results": "Composition de tenue sur mannequin 2D, évaluation avec un score d'harmonie et des pistes d'amélioration, suggestions à partir d'une pièce, catalogue de looks par style et occasion, guide des couleurs, favoris et tenues sauvegardées, et suggestions calculées sur l'appareil hors ligne. L'app tourne sur un serveur simulé intégré dont le contrat d'API est documenté en OpenAPI pour le futur back-end Laravel."
+      "results": "Composition de tenue sur mannequin 2D, évaluation avec un score d'harmonie et des pistes d'amélioration, suggestions à partir d'une pièce, catalogue de looks par style et occasion, guide des couleurs, favoris et tenues sauvegardées, et synchronisation au retour du réseau. L'app est branchée sur une API Laravel, et un faux serveur intégré permet de l'essayer sans connexion."
     },
     "en": {
       "title": "Herycia – Mobile Stylist",
       "description": "Mobile app that helps you put together outfits: you choose your pieces and their colors, a virtual mannequin wears them live according to body shape (straight, hourglass, curvy), then the app rates the outfit's harmony and suggests improvements. It includes a lookbook catalog, a color guide and favorites.",
       "objectives": "Give everyone simple, supportive style advice: start from a single piece to get complete outfits, or build a whole outfit and understand why the colors work together, with judgment-free explanations.",
-      "results": "Outfit composition on a 2D mannequin, evaluation with a harmony score and improvement tips, suggestions from a single piece, a catalog of looks by style and occasion, a color guide, favorites and saved outfits, and on-device offline suggestions. The app runs on a built-in mock server whose API contract is documented in OpenAPI for the future Laravel back-end."
+      "results": "Outfit composition on a 2D mannequin, evaluation with a harmony score and improvement tips, suggestions from a single piece, a catalog of looks by style and occasion, a color guide, favorites and saved outfits, and syncing once the network is back. The app is connected to a Laravel API, and a built-in mock server lets you try it offline."
     }
   },
   "1": {

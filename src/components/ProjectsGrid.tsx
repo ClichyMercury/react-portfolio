@@ -701,9 +701,9 @@ const defaultProjects: Project[] = [
     objectives:
       "Donner à chacun des conseils de style simples et bienveillants : partir d'une pièce pour obtenir des tenues complètes, ou composer une tenue entière et comprendre pourquoi les couleurs fonctionnent ensemble, avec des explications sans jugement.",
     results:
-      "Composition de tenue sur mannequin 2D, évaluation avec un score d'harmonie et des pistes d'amélioration, suggestions à partir d'une pièce, catalogue de looks par style et occasion, guide des couleurs, favoris et tenues sauvegardées, et suggestions calculées sur l'appareil hors ligne. L'app tourne sur un serveur simulé intégré dont le contrat d'API est documenté en OpenAPI pour le futur back-end Laravel.",
+      "Composition de tenue sur mannequin 2D, évaluation avec un score d'harmonie et des pistes d'amélioration, suggestions à partir d'une pièce, catalogue de looks par style et occasion, guide des couleurs, favoris et tenues sauvegardées, et synchronisation au retour du réseau. L'app est branchée sur une API Laravel, et un faux serveur intégré permet de l'essayer sans connexion.",
     demoUrl: "",
-    codeUrl: "",
+    codeUrl: "https://github.com/ClichyMercury/herycia",
     countries: ["CI"],
   },
   {
